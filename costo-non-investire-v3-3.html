@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Costo del Non Investire</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0d1f3c;
+  --navy2:  #122349;
+  --navy3:  #1a3260;
+  --gold:   #c9a84c;
+  --gold-lt:#e8c97a;
+  --gold-dk:#9e7c2e;
+  --cream:  #f5f0e8;
+  --red:    #f08080;
+  --green:  #81c784;
+  --blue:   #90caf9;
+  --muted:  rgba(255,255,255,0.55);
+  --border: rgba(201,168,76,0.25);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: #fff; min-height: 100vh; }
+
+.header {
+  background: linear-gradient(135deg, var(--navy2), var(--navy3));
+  border-bottom: 1px solid var(--border);
+  padding: 24px 32px 20px;
+  position: relative;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold-dk), var(--gold), var(--gold-lt));
+}
+.header-eyebrow { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+.header-title { font-family: 'Playfair Display', serif; font-size: clamp(22px,4vw,32px); font-weight: 900; }
+.header-sub { font-size: 13px; color: var(--muted); margin-top: 6px; font-weight: 300; }
+
+.tabs-bar { display: flex; background: var(--navy2); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 1; min-width: 150px; padding: 14px 16px;
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 500;
+  cursor: pointer; transition: all 0.25s; white-space: nowrap; text-align: center;
+}
+.tab-btn:hover { color: #fff; }
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(201,168,76,0.06); }
+
+.panel { display: none; padding: 24px 24px 40px; }
+.panel.active { display: block; }
+
+.ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; margin-bottom: 20px; }
+.ctrl-group { display: flex; flex-direction: column; gap: 7px; }
+.ctrl-label { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.ctrl-row {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
+}
+.ctrl-row input[type=range] {
+  flex: 1; -webkit-appearance: none; height: 3px;
+  background: rgba(255,255,255,0.15); border-radius: 2px; outline: none;
+}
+.ctrl-row input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--gold); cursor: pointer; box-shadow: 0 0 6px rgba(201,168,76,0.5);
+}
+.ctrl-val { font-size: 14px; font-weight: 600; color: #fff; min-width: 58px; text-align: right; }
+
+.toggle-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  padding: 12px 16px; background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+}
+.toggle-track {
+  position: relative; width: 40px; height: 22px; border-radius: 11px;
+  background: rgba(255,255,255,0.15); transition: background 0.25s; flex-shrink: 0;
+}
+.toggle-knob {
+  position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+  border-radius: 50%; background: #fff; transition: transform 0.25s;
+}
+.toggle-track.on { background: var(--gold); }
+.toggle-track.on .toggle-knob { transform: translateX(18px); }
+.toggle-text { flex: 1; }
+.toggle-title { font-size: 12.5px; font-weight: 500; color: #fff; }
+.toggle-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.scenario-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.sc-btn {
+  padding: 6px 15px; border-radius: 20px; border: 1px solid var(--border);
+  background: none; color: var(--muted); font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.sc-btn:hover { border-color: var(--gold); color: var(--gold); }
+.sc-btn.active { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 600; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 10px; margin-bottom: 20px; }
+.kpi-card {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 14px 12px; position: relative; overflow: hidden;
+}
+.kpi-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; border-radius: 3px 0 0 3px; }
+.kpi-card.gold::before { background: var(--gold); }
+.kpi-card.red::before  { background: var(--red); }
+.kpi-card.green::before{ background: var(--green); }
+.kpi-card.blue::before { background: var(--blue); }
+.kpi-lbl { font-size: 10.5px; color: var(--muted); margin-bottom: 7px; line-height: 1.4; }
+.kpi-val { font-family: 'Playfair Display', serif; font-size: clamp(20px,3vw,26px); font-weight: 700; line-height: 1; margin-bottom: 3px; }
+.kpi-card.gold  .kpi-val { color: var(--gold-lt); }
+.kpi-card.red   .kpi-val { color: #f4a0a0; }
+.kpi-card.green .kpi-val { color: #a5d6a7; }
+.kpi-card.blue  .kpi-val { color: var(--blue); }
+.kpi-sub { font-size: 10px; color: var(--muted); line-height: 1.4; }
+
+.chart-wrap {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 14px 10px; margin-bottom: 16px;
+}
+.chart-title { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+svg.chart { width: 100%; overflow: visible; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; padding: 0 2px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+.insight { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.3); border-radius: 10px; padding: 14px 16px; font-size: 13px; color: rgba(255,255,255,0.82); line-height: 1.7; margin-bottom: 12px; }
+.insight strong { color: var(--gold-lt); }
+.fonte { font-size: 10px; color: rgba(255,255,255,0.25); line-height: 1.5; }
+
+@media (max-width:540px) {
+  .header { padding: 16px; }
+  .panel  { padding: 16px 14px 32px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Alleanza Assicurazioni &middot; Strumento Consulenza</div>
+  <div class="header-title">Il Costo del Non Investire</div>
+  <div class="header-sub">Ogni anno di attesa ha un prezzo concreto sul tuo patrimonio e sul tuo tenore di vita.</div>
+</div>
+
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="switchTab(0)">Liquidita Ferma</button>
+  <button class="tab-btn" onclick="switchTab(1)">Risparmio Mensile</button>
+  <button class="tab-btn" onclick="switchTab(2)">Potere d'Acquisto</button>
+</div>
+
+<!-- TAB 1 -->
+<div class="panel active" id="panel-0">
+  <div class="scenario-row">
+    <button class="sc-btn active" onclick="setScA(this,2.0,4.0)">Ottimista</button>
+    <button class="sc-btn" onclick="setScA(this,2.5,4.0)">Moderato</button>
+    <button class="sc-btn" onclick="setScA(this,3.5,4.0)">Conservativo</button>
+    <button class="sc-btn" onclick="setScA(this,0,0)">Personalizza</button>
+  </div>
+  <div class="ctrl-grid">
+    <div class="ctrl-group">
+      <div class="ctrl-label">Capitale iniziale</div>
+      <div class="ctrl-row">
+        <input type="range" id="a-cap" min="5000" max="500000" step="5000" value="50000" oninput="renderA()">
+        <span class="ctrl-val" id="a-cap-v">50.000</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Orizzonte (anni)</div>
+      <div class="ctrl-row">
+        <input type="range" id="a-anni" min="5" max="30" step="1" value="15" oninput="renderA()">
+        <span class="ctrl-val" id="a-anni-v">15 anni</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Inflazione annua</div>
+      <div class="ctrl-row">
+        <input type="range" id="a-infl" min="0.5" max="6" step="0.1" value="2.0" oninput="renderA()">
+        <span class="ctrl-val" id="a-infl-v">2,0%</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Rendimento investimento</div>
+      <div class="ctrl-row">
+        <input type="range" id="a-rend" min="1" max="8" step="0.1" value="4.0" oninput="renderA()">
+        <span class="ctrl-val" id="a-rend-v">4,0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="kpi-grid" id="a-kpis"></div>
+  <div class="chart-wrap">
+    <div class="chart-title">Evoluzione del Potere d'Acquisto nel Tempo</div>
+    <svg class="chart" id="a-svg" viewBox="0 0 600 220"></svg>
+    <div class="legend">
+      <div class="legend-item"><div class="leg-dot" style="background:var(--green)"></div>Investito (nominale)</div>
+      <div class="legend-item"><div class="leg-dot" style="background:var(--gold-lt)"></div>Break-even inflazione</div>
+      <div class="legend-item"><div class="leg-dot" style="background:rgba(255,255,255,0.3)"></div>Capitale fermo (nominale)</div>
+      <div class="legend-item"><div class="leg-dot" style="background:var(--red)"></div>Fermo (potere reale)</div>
+    </div>
+  </div>
+  <div class="insight" id="a-insight"></div>
+  <div class="fonte">Inflazione media Italia ISTAT 2010-2024 circa 2,2%/anno. Rendimento indicato lordo.</div>
+</div>
+
+<!-- TAB 2 -->
+<div class="panel" id="panel-1">
+  <div class="scenario-row">
+    <button class="sc-btn active" onclick="setScB(this,2.0,1.5,4.0)">Ottimista</button>
+    <button class="sc-btn" onclick="setScB(this,2.5,2.0,4.0)">Moderato</button>
+    <button class="sc-btn" onclick="setScB(this,3.5,2.5,4.5)">Conservativo</button>
+    <button class="sc-btn" onclick="setScB(this,0,0,0)">Personalizza</button>
+  </div>
+  <div class="ctrl-grid">
+    <div class="ctrl-group">
+      <div class="ctrl-label">Risparmio mensile</div>
+      <div class="ctrl-row">
+        <input type="range" id="b-mens" min="50" max="2000" step="50" value="300" oninput="renderB()">
+        <span class="ctrl-val" id="b-mens-v">300</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Orizzonte (anni)</div>
+      <div class="ctrl-row">
+        <input type="range" id="b-anni" min="5" max="30" step="1" value="20" oninput="renderB()">
+        <span class="ctrl-val" id="b-anni-v">20 anni</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Inflazione annua</div>
+      <div class="ctrl-row">
+        <input type="range" id="b-infl" min="0.5" max="6" step="0.1" value="2.0" oninput="renderB()">
+        <span class="ctrl-val" id="b-infl-v">2,0%</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Rendimento investimento</div>
+      <div class="ctrl-row">
+        <input type="range" id="b-rend" min="1" max="8" step="0.1" value="4.0" oninput="renderB()">
+        <span class="ctrl-val" id="b-rend-v">4,0%</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Crescita stipendio/anno</div>
+      <div class="ctrl-row">
+        <input type="range" id="b-sal" min="0" max="5" step="0.1" value="1.5" oninput="renderB()">
+        <span class="ctrl-val" id="b-sal-v">1,5%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toggle-row" onclick="toggleB()">
+    <div class="toggle-track" id="b-track"><div class="toggle-knob"></div></div>
+    <div class="toggle-text">
+      <div class="toggle-title" id="b-tog-title">Premio fisso</div>
+      <div class="toggle-sub" id="b-tog-sub">Il versamento mensile rimane costante per tutta la durata</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="b-kpis"></div>
+  <div class="chart-wrap">
+    <div class="chart-title">Accumulo nel Tempo</div>
+    <svg class="chart" id="b-svg" viewBox="0 0 600 220"></svg>
+    <div class="legend">
+      <div class="legend-item"><div class="leg-dot" style="background:var(--green)"></div>Investito (potere reale)</div>
+      <div class="legend-item"><div class="leg-dot" style="background:var(--red)"></div>Fermo (potere reale)</div>
+      <div class="legend-item"><div class="leg-dot" style="background:rgba(255,255,255,0.25)"></div>Versato (nominale)</div>
+    </div>
+  </div>
+  <div class="insight" id="b-insight"></div>
+  <div class="fonte">Il potere reale e' calcolato deflazionando per l'inflazione impostata.</div>
+</div>
+
+<!-- TAB 3 -->
+<div class="panel" id="panel-2">
+  <div class="ctrl-grid">
+    <div class="ctrl-group">
+      <div class="ctrl-label">Reddito annuo netto</div>
+      <div class="ctrl-row">
+        <input type="range" id="c-red" min="15000" max="120000" step="1000" value="30000" oninput="renderC()">
+        <span class="ctrl-val" id="c-red-v">30.000</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Crescita stipendio/anno</div>
+      <div class="ctrl-row">
+        <input type="range" id="c-sal" min="0" max="5" step="0.1" value="1.5" oninput="renderC()">
+        <span class="ctrl-val" id="c-sal-v">1,5%</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Prezzo attuale del bene</div>
+      <div class="ctrl-row">
+        <input type="range" id="c-prz" min="1000" max="300000" step="1000" value="25000" oninput="renderC()">
+        <span class="ctrl-val" id="c-prz-v">25.000</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Inflazione categoria/anno</div>
+      <div class="ctrl-row">
+        <input type="range" id="c-infl" min="-3" max="12" step="0.1" value="4.5" oninput="renderC()">
+        <span class="ctrl-val" id="c-infl-v">+4,5%</span>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Orizzonte (anni)</div>
+      <div class="ctrl-row">
+        <input type="range" id="c-anni" min="5" max="30" step="1" value="15" oninput="renderC()">
+        <span class="ctrl-val" id="c-anni-v">15 anni</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:18px;">
+    <div class="ctrl-label" style="margin-bottom:10px;">Preset categoria</div>
+    <div class="scenario-row" style="margin-bottom:0">
+      <button class="sc-btn active" onclick="setPreset(this,6.5)">Sanita</button>
+      <button class="sc-btn" onclick="setPreset(this,5.5)">Istruzione</button>
+      <button class="sc-btn" onclick="setPreset(this,4.5)">Casa</button>
+      <button class="sc-btn" onclick="setPreset(this,3.0)">Alimentari</button>
+      <button class="sc-btn" onclick="setPreset(this,4.0)">Assicurazioni</button>
+      <button class="sc-btn" onclick="setPreset(this,-2.5)">Tecnologia</button>
+      <button class="sc-btn" onclick="setPreset(this,null)">Personalizza</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="c-kpis"></div>
+  <div class="chart-wrap">
+    <div class="chart-title" id="c-chart-t">Forbice: Costo del Bene vs. Stipendio</div>
+    <svg class="chart" id="c-svg" viewBox="0 0 600 220"></svg>
+    <div class="legend">
+      <div class="legend-item"><div class="leg-dot" style="background:var(--red)"></div>Costo del bene rivalutato</div>
+      <div class="legend-item"><div class="leg-dot" style="background:var(--green)"></div>Reddito rivalutato</div>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-title">Incidenza sul Reddito Annuo</div>
+    <svg class="chart" id="c-svg2" viewBox="0 0 600 160"></svg>
+    <div class="legend">
+      <div class="legend-item"><div class="leg-dot" style="background:var(--red)"></div>% reddito per acquistare il bene</div>
+      <div class="legend-item"><div class="leg-dot" style="background:rgba(255,255,255,0.25)"></div>Soglia attuale</div>
+    </div>
+  </div>
+  <div class="insight" id="c-insight"></div>
+  <div class="fonte">Tassi orientativi Italia: sanita +5-7%/anno, istruzione +4-6%, immobili +3-5%, alimentari +2-4%, tecnologia -1 a -3%. Elaborazioni ISTAT, Banca d'Italia.</div>
+</div>
+
+<script>
+var bRivaluta = false;
+
+function fmt(v) { return 'EUR ' + Math.round(v).toLocaleString('it-IT'); }
+function fmtK(v) { return Math.abs(v) >= 1000 ? (v/1000).toFixed(0)+'k' : Math.round(v).toString(); }
+function p(id) { return parseFloat(document.getElementById(id).value); }
+function ip(id) { return parseInt(document.getElementById(id).value); }
+function el(id) { return document.getElementById(id); }
+
+function switchTab(idx) {
+  document.querySelectorAll('.panel').forEach(function(pan, i) { pan.classList.toggle('active', i===idx); });
+  document.querySelectorAll('.tab-btn').forEach(function(btn, i) { btn.classList.toggle('active', i===idx); });
+}
+
+// ---- CHART ----
+function buildChart(svgId, series, H) {
+  H = H || 220;
+  var svg = el(svgId);
+  svg.innerHTML = '';
+  var W = 600;
+  var padL = 58, padR = 115, padT = 14, padB = 30;
+  var cw = W - padL - padR, ch = H - padT - padB;
+  var n = series[0].data.length;
+  var allV = [];
+  series.forEach(function(s){ s.data.forEach(function(v){ allV.push(v); }); });
+  var minV = Math.min.apply(null, allV);
+  var maxV = Math.max.apply(null, allV);
+  var span = maxV - minV || 1;
+  function tx(i) { return padL + (i/(n-1))*cw; }
+  function ty(v) { return padT + ch - ((v-minV)/span)*ch; }
+
+  // grid
+  for(var t=0; t<=4; t++) {
+    var val = minV + span*t/4;
+    var yy = ty(val).toFixed(1);
+    var gl = document.createElementNS('http://www.w3.org/2000/svg','line');
+    gl.setAttribute('x1',padL); gl.setAttribute('x2',W-padR);
+    gl.setAttribute('y1',yy); gl.setAttribute('y2',yy);
+    gl.setAttribute('stroke','rgba(255,255,255,0.07)'); gl.setAttribute('stroke-width','1');
+    svg.appendChild(gl);
+    var gl2 = document.createElementNS('http://www.w3.org/2000/svg','text');
+    gl2.setAttribute('x',(padL-4).toString()); gl2.setAttribute('y',(parseFloat(yy)+3.5).toString());
+    gl2.setAttribute('text-anchor','end'); gl2.setAttribute('font-size','9');
+    gl2.setAttribute('fill','rgba(255,255,255,0.35)'); gl2.setAttribute('font-family','DM Sans,sans-serif');
+    gl2.textContent = 'EUR' + fmtK(val);
+    svg.appendChild(gl2);
+  }
+  // x labels
+  var step = Math.max(1, Math.floor(n/6));
+  for(var i=0; i<n; i+=step) {
+    var xl = document.createElementNS('http://www.w3.org/2000/svg','text');
+    xl.setAttribute('x',tx(i).toFixed(1)); xl.setAttribute('y',(H-padB+14).toString());
+    xl.setAttribute('text-anchor','middle'); xl.setAttribute('font-size','9');
+    xl.setAttribute('fill','rgba(255,255,255,0.35)'); xl.setAttribute('font-family','DM Sans,sans-serif');
+    xl.textContent = 'Anno '+i;
+    svg.appendChild(xl);
+  }
+  // series
+  series.forEach(function(s) {
+    if(s.area) {
+      var apts = s.data.map(function(v,i){ return tx(i).toFixed(1)+','+ty(v).toFixed(1); }).join(' ');
+      var ap = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+      ap.setAttribute('points', tx(0).toFixed(1)+','+ ty(minV).toFixed(1)+' '+apts+' '+tx(n-1).toFixed(1)+','+ty(minV).toFixed(1));
+      ap.setAttribute('fill', s.areaColor || 'rgba(129,199,132,0.1)');
+      svg.appendChild(ap);
+    }
+    var pts = s.data.map(function(v,i){ return tx(i).toFixed(1)+','+ty(v).toFixed(1); }).join(' ');
+    var pl = document.createElementNS('http://www.w3.org/2000/svg','polyline');
+    pl.setAttribute('points',pts); pl.setAttribute('fill','none');
+    pl.setAttribute('stroke',s.color); pl.setAttribute('stroke-width', s.bold ? '2.5' : '1.5');
+    if(s.dash) pl.setAttribute('stroke-dasharray','5,4');
+    pl.setAttribute('stroke-linecap','round');
+    svg.appendChild(pl);
+    // dot + label
+    var lv = s.data[n-1];
+    var ex = tx(n-1), ey = ty(lv);
+    var circ = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circ.setAttribute('cx',ex.toFixed(1)); circ.setAttribute('cy',ey.toFixed(1)); circ.setAttribute('r','3.5');
+    circ.setAttribute('fill',s.color);
+    svg.appendChild(circ);
+    if(s.label) {
+      var lt = document.createElementNS('http://www.w3.org/2000/svg','text');
+      lt.setAttribute('x',(ex+8).toFixed(1)); lt.setAttribute('y',(ey+4).toFixed(1));
+      lt.setAttribute('font-size','9'); lt.setAttribute('fill',s.color);
+      lt.setAttribute('font-family','DM Sans,sans-serif'); lt.setAttribute('font-weight','600');
+      lt.textContent = s.label;
+      svg.appendChild(lt);
+    }
+  });
+}
+
+// ---- TAB A ----
+function setScA(btn, infl, rend) {
+  document.querySelectorAll('#panel-0 .sc-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  if(infl) { el('a-infl').value = infl; el('a-rend').value = rend; }
+  renderA();
+}
+
+function renderA() {
+  var cap  = p('a-cap');
+  var anni = ip('a-anni');
+  var infl = p('a-infl');
+  var rend = p('a-rend');
+  el('a-cap-v').textContent  = Math.round(cap).toLocaleString('it-IT');
+  el('a-anni-v').textContent = anni+' anni';
+  el('a-infl-v').textContent = infl.toFixed(1).replace('.',',')+' %';
+  el('a-rend-v').textContent = rend.toFixed(1).replace('.',',')+' %';
+
+  var invNom=[], costoVita=[], nominale=[], fermoReale=[];
+  for(var y=0; y<=anni; y++) {
+    var defl = Math.pow(1+infl/100, y);
+    invNom.push(cap * Math.pow(1+rend/100, y));
+    costoVita.push(cap * defl);
+    nominale.push(cap);
+    fermoReale.push(cap / defl);
+  }
+  var invFin  = invNom[anni];
+  var cvFin   = costoVita[anni];
+  var frFin   = fermoReale[anni];
+  var perditaFermo   = cap - frFin;
+  var vantaggioAssoluto = invFin - frFin;
+  var vantaggioPct   = ((invFin/frFin)-1)*100;
+
+  el('a-kpis').innerHTML =
+    '<div class="kpi-card gold"><div class="kpi-lbl">Capitale oggi</div><div class="kpi-val">'+fmt(cap)+'</div><div class="kpi-sub">Base di partenza</div></div>'+
+    '<div class="kpi-card green"><div class="kpi-lbl">Investito (nominale) tra '+anni+' anni</div><div class="kpi-val">'+fmt(invFin)+'</div><div class="kpi-sub">+'+fmt(invFin-cap)+' rispetto al capitale</div></div>'+
+    '<div class="kpi-card red"><div class="kpi-lbl">Fermo - potere reale tra '+anni+' anni</div><div class="kpi-val">'+fmt(frFin)+'</div><div class="kpi-sub">Erosione: -'+fmt(perditaFermo)+'</div></div>'+
+    '<div class="kpi-card blue"><div class="kpi-lbl">Vantaggio investimento</div><div class="kpi-val">'+fmt(vantaggioAssoluto)+'</div><div class="kpi-sub">+'+vantaggioPct.toFixed(0)+'% vs capitale fermo reale</div></div>';
+
+  buildChart('a-svg', [
+    {data:fermoReale, color:'#f08080', bold:true, area:true, areaColor:'rgba(240,128,128,0.07)', label:fmt(frFin)},
+    {data:nominale,   color:'rgba(255,255,255,0.25)', dash:true, bold:false, label:fmt(cap)},
+    {data:costoVita,  color:'#e8c97a', dash:true, bold:false, label:fmt(cvFin)},
+    {data:invNom,     color:'#81c784', bold:true, area:true, areaColor:'rgba(129,199,132,0.10)', label:fmt(invFin)},
+  ]);
+
+  el('a-insight').innerHTML =
+    'Mantenere <strong>'+fmt(cap)+'</strong> fermi per <strong>'+anni+' anni</strong> con inflazione '+infl.toFixed(1).replace('.',',')+'% riduce il potere d\'acquisto reale a <strong>'+fmt(frFin)+'</strong>: perdi <strong>'+fmt(perditaFermo)+'</strong>. '+
+    'Per non perdere nulla il capitale dovrebbe crescere a <strong>'+fmt(cvFin)+'</strong> (curva oro). '+
+    'Investendo al '+rend.toFixed(1).replace('.',',')+'% il valore nominale sale a <strong>'+fmt(invFin)+'</strong>, con un vantaggio reale di <strong>'+fmt(vantaggioAssoluto)+'</strong>.';
+}
+
+// ---- TAB B ----
+function setScB(btn, infl, sal, rend) {
+  document.querySelectorAll('#panel-1 .sc-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  if(infl) { el('b-infl').value=infl; el('b-sal').value=sal; el('b-rend').value=rend; }
+  renderB();
+}
+
+function toggleB() {
+  bRivaluta = !bRivaluta;
+  var track = el('b-track');
+  if(bRivaluta) {
+    track.classList.add('on');
+    el('b-tog-title').textContent = 'Premio rivalutato - cresce con lo stipendio';
+    el('b-tog-sub').textContent   = 'Il versamento mensile aumenta ogni anno in base alla crescita stipendio';
+  } else {
+    track.classList.remove('on');
+    el('b-tog-title').textContent = 'Premio fisso';
+    el('b-tog-sub').textContent   = 'Il versamento mensile rimane costante per tutta la durata';
+  }
+  renderB();
+}
+
+function renderB() {
+  var mens = p('b-mens');
+  var anni = ip('b-anni');
+  var infl = p('b-infl');
+  var rend = p('b-rend');
+  var sal  = p('b-sal');
+
+  el('b-mens-v').textContent = Math.round(mens).toLocaleString('it-IT');
+  el('b-anni-v').textContent = anni+' anni';
+  el('b-infl-v').textContent = infl.toFixed(1).replace('.',',')+' %';
+  el('b-rend-v').textContent = rend.toFixed(1).replace('.',',')+' %';
+  el('b-sal-v').textContent  = sal.toFixed(1).replace('.',',')+' %';
+
+  var rMese = rend/100/12;
+  var iAnn  = infl/100;
+  var sAnn  = sal/100;
+
+  var invNom=[0], invReale=[0], fermoNom=[0], fermoReale=[0], versoNom=[0];
+  var invAcc=0, fermoAcc=0, versato=0;
+  var mesMod = mens;
+
+  for(var y=1; y<=anni; y++) {
+    for(var m=0; m<12; m++) {
+      invAcc   = invAcc*(1+rMese) + mesMod;
+      fermoAcc = fermoAcc + mesMod;
+      versato  += mesMod;
+    }
+    var defl = Math.pow(1+iAnn, y);
+    invNom.push(invAcc);
+    invReale.push(invAcc/defl);
+    fermoNom.push(fermoAcc);
+    fermoReale.push(fermoAcc/defl);
+    versoNom.push(versato);
+    if(bRivaluta) mesMod *= (1+sAnn);
+  }
+
+  var totV   = versoNom[anni];
+  var invR   = invReale[anni];
+  var ferR   = fermoReale[anni];
+  var vant   = invR - ferR;
+  var eros   = totV - ferR;
+  var mesiOggi = (mens*12) / (mens*12) * 12 / 12; // placeholder
+  var pctVant  = ((invR/ferR)-1)*100;
+
+  // Calcola totale versato teorico fisso per confronto
+  var totFisso = mens * 12 * anni;
+
+  el('b-kpis').innerHTML =
+    '<div class="kpi-card gold"><div class="kpi-lbl">Totale versato</div><div class="kpi-val">'+fmt(totV)+'</div><div class="kpi-sub">'+(bRivaluta ? 'Premio rivalutato (+'+sal.toFixed(1).replace('.',',')+'%/anno)' : fmt(mens)+' x 12 x '+anni+' = '+fmt(totFisso))+'</div></div>'+
+    '<div class="kpi-card green"><div class="kpi-lbl">Investito - potere reale tra '+anni+' anni</div><div class="kpi-val">'+fmt(invR)+'</div><div class="kpi-sub">+'+fmt(invR-totV)+' rispetto al versato</div></div>'+
+    '<div class="kpi-card red"><div class="kpi-lbl">Fermo - potere reale tra '+anni+' anni</div><div class="kpi-val">'+fmt(ferR)+'</div><div class="kpi-sub">Erosione da inflazione: -'+fmt(eros)+'</div></div>'+
+    '<div class="kpi-card blue"><div class="kpi-lbl">Vantaggio investimento</div><div class="kpi-val">'+fmt(vant)+'</div><div class="kpi-sub">+'+pctVant.toFixed(0)+'% potere d\'acquisto aggiuntivo</div></div>';
+
+  buildChart('b-svg', [
+    {data:versoNom,   color:'rgba(255,255,255,0.22)', dash:true, bold:false, label:fmt(totV)},
+    {data:fermoReale, color:'#f08080', bold:true, area:true, areaColor:'rgba(240,128,128,0.07)', label:fmt(ferR)},
+    {data:invReale,   color:'#81c784', bold:true, area:true, areaColor:'rgba(129,199,132,0.10)', label:fmt(invR)},
+  ]);
+
+  var modoTxt = bRivaluta ? 'rivalutato di +'+sal.toFixed(1).replace('.',',')+'%/anno' : 'fisso';
+  el('b-insight').innerHTML =
+    'Versando <strong>'+fmt(mens)+'/mese</strong> (premio '+modoTxt+') per <strong>'+anni+' anni</strong>, il totale versato e\' <strong>'+fmt(totV)+'</strong>'+(bRivaluta ? '' : ' - esattamente '+fmt(mens)+' x 12 x '+anni+'.')+
+    ' Tenendoli fermi, l\'inflazione al '+infl.toFixed(1).replace('.',',')+'% riduce il potere reale a <strong>'+fmt(ferR)+'</strong>. '+
+    'Investendo al '+rend.toFixed(1).replace('.',',')+'%, il potere reale sale a <strong>'+fmt(invR)+'</strong>: <strong>'+fmt(vant)+'</strong> in piu\'.';
+}
+
+// ---- TAB C ----
+function setPreset(btn, tasso) {
+  document.querySelectorAll('#panel-2 .sc-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  if(tasso !== null) { el('c-infl').value = tasso; }
+  renderC();
+}
+
+function renderC() {
+  var red  = p('c-red');
+  var sal  = p('c-sal');
+  var prz  = p('c-prz');
+  var infl = p('c-infl');
+  var anni = ip('c-anni');
+
+  el('c-red-v').textContent  = Math.round(red).toLocaleString('it-IT');
+  el('c-sal-v').textContent  = sal.toFixed(1).replace('.',',')+' %';
+  el('c-prz-v').textContent  = Math.round(prz).toLocaleString('it-IT');
+  el('c-infl-v').textContent = (infl>=0?'+':'')+infl.toFixed(1).replace('.',',')+' %';
+  el('c-anni-v').textContent = anni+' anni';
+
+  var costoS=[], redS=[], incS=[];
+  var soglia0 = (prz/red)*100;
+  for(var y=0; y<=anni; y++) {
+    var c = prz * Math.pow(1+infl/100, y);
+    var r = red * Math.pow(1+sal/100, y);
+    costoS.push(c);
+    redS.push(r);
+    incS.push((c/r)*100);
+  }
+  var costFin = costoS[anni];
+  var redFin  = redS[anni];
+  var incFin  = incS[anni];
+  var mesiOggi   = (prz/red)*12;
+  var mesiFuturi = (costFin/redFin)*12;
+  var deltaInc   = incFin - soglia0;
+
+  el('c-kpis').innerHTML =
+    '<div class="kpi-card gold"><div class="kpi-lbl">Prezzo oggi</div><div class="kpi-val">'+fmt(prz)+'</div><div class="kpi-sub">'+soglia0.toFixed(1).replace('.',',')+' % del reddito annuo</div></div>'+
+    '<div class="kpi-card red"><div class="kpi-lbl">Prezzo tra '+anni+' anni</div><div class="kpi-val">'+fmt(costFin)+'</div><div class="kpi-sub">'+incFin.toFixed(1).replace('.',',')+' % del reddito (+'+(deltaInc>0?'+':'')+deltaInc.toFixed(1).replace('.',',')+' p.p.)</div></div>'+
+    '<div class="kpi-card green"><div class="kpi-lbl">Reddito tra '+anni+' anni</div><div class="kpi-val">'+fmt(redFin)+'</div><div class="kpi-sub">Crescita: +'+sal.toFixed(1).replace('.',',')+'%/anno</div></div>'+
+    '<div class="kpi-card blue"><div class="kpi-lbl">Mesi di lavoro necessari</div><div class="kpi-val">'+mesiOggi.toFixed(1).replace('.',',')+' vs '+mesiFuturi.toFixed(1).replace('.',',')+'</div><div class="kpi-sub">Oggi vs tra '+anni+' anni</div></div>';
+
+  buildChart('c-svg', [
+    {data:redS,   color:'#81c784', bold:true, label:fmt(redFin)},
+    {data:costoS, color:'#f08080', bold:true, label:fmt(costFin)},
+  ]);
+
+  // chart 2 - incidenza
+  var svg2 = el('c-svg2');
+  svg2.innerHTML = '';
+  var W=600, H=160, padL=52, padR=115, padT=12, padB=26;
+  var cw=W-padL-padR, ch=H-padT-padB;
+  var n=incS.length;
+  var minV=Math.max(0, Math.min.apply(null,incS)*0.85);
+  var maxV=Math.max.apply(null,incS)*1.1;
+  var span=maxV-minV||1;
+  function tx2(i){ return padL+(i/(n-1))*cw; }
+  function ty2(v){ return padT+ch-((v-minV)/span)*ch; }
+
+  for(var t=0;t<=4;t++){
+    var val=minV+span*t/4;
+    var yy=ty2(val).toFixed(1);
+    var gl=document.createElementNS('http://www.w3.org/2000/svg','line');
+    gl.setAttribute('x1',padL);gl.setAttribute('x2',W-padR);
+    gl.setAttribute('y1',yy);gl.setAttribute('y2',yy);
+    gl.setAttribute('stroke','rgba(255,255,255,0.07)');gl.setAttribute('stroke-width','1');
+    svg2.appendChild(gl);
+    var lt=document.createElementNS('http://www.w3.org/2000/svg','text');
+    lt.setAttribute('x',(padL-4).toString());lt.setAttribute('y',(parseFloat(yy)+3.5).toString());
+    lt.setAttribute('text-anchor','end');lt.setAttribute('font-size','9');
+    lt.setAttribute('fill','rgba(255,255,255,0.35)');lt.setAttribute('font-family','DM Sans,sans-serif');
+    lt.textContent=val.toFixed(0)+'%';
+    svg2.appendChild(lt);
+  }
+  var step2=Math.max(1,Math.floor(n/6));
+  for(var i=0;i<n;i+=step2){
+    var xl=document.createElementNS('http://www.w3.org/2000/svg','text');
+    xl.setAttribute('x',tx2(i).toFixed(1));xl.setAttribute('y',(H-padB+13).toString());
+    xl.setAttribute('text-anchor','middle');xl.setAttribute('font-size','9');
+    xl.setAttribute('fill','rgba(255,255,255,0.35)');xl.setAttribute('font-family','DM Sans,sans-serif');
+    xl.textContent='Anno '+i;
+    svg2.appendChild(xl);
+  }
+  // area
+  var apts=incS.map(function(v,i){return tx2(i).toFixed(1)+','+ty2(v).toFixed(1);}).join(' ');
+  var ap=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+  ap.setAttribute('points',tx2(0).toFixed(1)+','+ty2(minV).toFixed(1)+' '+apts+' '+tx2(n-1).toFixed(1)+','+ty2(minV).toFixed(1));
+  ap.setAttribute('fill','rgba(240,128,128,0.10)');
+  svg2.appendChild(ap);
+  // soglia tratteggiata
+  var s0pts=incS.map(function(_,i){return tx2(i).toFixed(1)+','+ty2(soglia0).toFixed(1);}).join(' ');
+  var s0l=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+  s0l.setAttribute('points',s0pts);s0l.setAttribute('fill','none');
+  s0l.setAttribute('stroke','rgba(255,255,255,0.25)');s0l.setAttribute('stroke-width','1.5');
+  s0l.setAttribute('stroke-dasharray','5,4');
+  svg2.appendChild(s0l);
+  // curva incidenza
+  var ipl=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+  ipl.setAttribute('points',apts);ipl.setAttribute('fill','none');
+  ipl.setAttribute('stroke','#f08080');ipl.setAttribute('stroke-width','2.5');
+  ipl.setAttribute('stroke-linecap','round');
+  svg2.appendChild(ipl);
+  // dots + labels
+  var ex2=tx2(n-1), ey2inc=ty2(incFin), ey2s0=ty2(soglia0);
+  var d1=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  d1.setAttribute('cx',ex2.toFixed(1));d1.setAttribute('cy',ey2inc.toFixed(1));d1.setAttribute('r','3.5');d1.setAttribute('fill','#f08080');
+  svg2.appendChild(d1);
+  var l1=document.createElementNS('http://www.w3.org/2000/svg','text');
+  l1.setAttribute('x',(ex2+8).toFixed(1));l1.setAttribute('y',(ey2inc+4).toFixed(1));
+  l1.setAttribute('font-size','9');l1.setAttribute('fill','#f08080');
+  l1.setAttribute('font-family','DM Sans,sans-serif');l1.setAttribute('font-weight','600');
+  l1.textContent=incFin.toFixed(1).replace('.',',')+'% reddito';
+  svg2.appendChild(l1);
+  var d2=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  d2.setAttribute('cx',ex2.toFixed(1));d2.setAttribute('cy',ey2s0.toFixed(1));d2.setAttribute('r','3');d2.setAttribute('fill','rgba(255,255,255,0.3)');
+  svg2.appendChild(d2);
+  var l2=document.createElementNS('http://www.w3.org/2000/svg','text');
+  l2.setAttribute('x',(ex2+8).toFixed(1));l2.setAttribute('y',(ey2s0+4).toFixed(1));
+  l2.setAttribute('font-size','9');l2.setAttribute('fill','rgba(255,255,255,0.4)');
+  l2.setAttribute('font-family','DM Sans,sans-serif');
+  l2.textContent=soglia0.toFixed(1).replace('.',',')+'% oggi';
+  svg2.appendChild(l2);
+
+  el('c-insight').innerHTML =
+    'Oggi questo bene costa <strong>'+fmt(prz)+'</strong>, pari al <strong>'+soglia0.toFixed(1).replace('.',',')+' %</strong> del reddito annuo ovvero <strong>'+mesiOggi.toFixed(1).replace('.',',')+' mesi di lavoro</strong>. '+
+    'Con un tasso di crescita del prezzo di <strong>'+(infl>=0?'+':'')+infl.toFixed(1).replace('.',',')+' %/anno</strong> e reddito che cresce del '+sal.toFixed(1).replace('.',',')+' %, '+
+    'tra <strong>'+anni+' anni</strong> lo stesso bene costera\' <strong>'+fmt(costFin)+'</strong>: il <strong>'+incFin.toFixed(1).replace('.',',')+'%</strong> del reddito futuro, ovvero <strong>'+mesiFuturi.toFixed(1).replace('.',',')+' mesi di lavoro</strong>. '+
+    'La forbice si allarga di <strong>'+Math.abs(deltaInc).toFixed(1).replace('.',',')+' punti percentuali</strong>.';
+}
+
+renderA();
+renderB();
+renderC();
+</script>
+</body>
+</html>

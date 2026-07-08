@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SU Toolkit">
+<title>Stile Unico — Toolkit Dark</title>
+<style>
+:root{
+  --bg:#080D18;--bg2:#0E1525;--bg3:#131B2E;--bg4:#1A2338;
+  --gold:#C9A84C;--gold-l:#FFD97D;--gold-d:#8B6914;
+  --green:#22C55E;--green-d:#166534;--green-bg:#052E16;
+  --red:#EF4444;--red-bg:#2D1515;
+  --amber:#F59E0B;--amber-bg:#2D1F00;
+  --blue:#60A5FA;--blue-bg:#0D1929;
+  --border:#1E2D45;--border2:#243350;
+  --text:#E8EAF0;--text-m:#7B8DB0;--text-d:#4A5A78;
+  --r:12px;--rsm:8px;--bnav:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Georgia',serif;background:var(--bg);color:var(--text);padding-bottom:var(--bnav);min-height:100vh}
+
+/* HDR */
+.hdr{background:var(--bg2);padding:13px 16px 11px;position:sticky;top:0;z-index:100;
+     border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+.hdr-brand{font-size:10px;color:var(--gold);font-weight:bold;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.hdr-t{color:var(--text);font-size:15px;font-weight:bold}
+.hdr-s{color:var(--text-m);font-size:10px;margin-top:1px}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;height:var(--bnav);background:var(--bg2);
+      display:flex;align-items:stretch;z-index:1000;border-top:1px solid var(--border)}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;border:none;background:none;color:var(--text-d);font-family:'Georgia',serif;
+    font-size:9px;cursor:pointer;padding:4px 1px;min-width:0;transition:color .15s;
+    -webkit-tap-highlight-color:rgba(201,168,76,.2);
+    touch-action:manipulation;
+    position:relative;z-index:1001;}
+.bn .ic{font-size:16px;line-height:1}
+.bn.active{color:var(--gold)}
+.bn .bar{width:0;height:2px;background:var(--gold);border-radius:1px;margin-top:2px;transition:width .2s}
+.bn.active .bar{width:24px}
+
+/* SECTIONS */
+.sec{display:none;padding:12px}.sec.active{display:block}
+
+/* CARDS */
+.card{background:var(--bg3);border-radius:var(--r);border:1px solid var(--border);padding:14px;margin-bottom:10px}
+.card-title{font-size:13px;font-weight:bold;color:var(--gold);margin-bottom:10px;letter-spacing:.02em}
+
+/* METRIC GRIDS */
+.mr2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.mr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.mr4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.mc{background:var(--bg4);border-radius:var(--rsm);padding:9px 11px;border:1px solid var(--border)}
+.mc-l{font-size:9px;color:var(--text-m);margin-bottom:3px;letter-spacing:.03em}
+.mc-v{font-size:16px;font-weight:bold;color:var(--text)}
+.mc-v.g{color:var(--green)}.mc-v.a{color:var(--amber)}
+.mc-v.b{color:var(--blue)}.mc-v.r{color:var(--red)}.mc-v.gold{color:var(--gold)}
+.mc-v.sm{font-size:12px}
+
+/* SLIDERS */
+.sl{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.sl-l{font-size:11px;color:var(--text-m);min-width:128px;flex-shrink:0}
+.sl-v{font-size:11px;font-weight:bold;color:var(--gold);min-width:56px;text-align:right}
+input[type=range]{flex:1;height:3px;accent-color:var(--gold);cursor:pointer;min-height:28px}
+select{font-size:12px;padding:7px 9px;border:1px solid var(--border2);border-radius:var(--rsm);
+       background:var(--bg4);color:var(--text);font-family:'Georgia',serif;width:100%;margin-bottom:8px;min-height:36px}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:11px}
+.tbl th{text-align:left;color:var(--text-m);font-weight:normal;padding:5px 7px;
+        border-bottom:1px solid var(--border);font-size:10px;letter-spacing:.03em}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl td{padding:6px 7px;border-bottom:1px solid var(--border);color:var(--text)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr.alt{background:var(--bg4)}
+.tbl .g{color:var(--green);font-weight:bold}.tbl .b{color:var(--blue);font-weight:bold}
+.tbl .a{color:var(--amber);font-weight:bold}.tbl .r2{color:var(--red);font-weight:bold}
+.tbl .gold{color:var(--gold);font-weight:bold}.tbl .bold{font-weight:bold}
+.tbl tr.tot{background:var(--bg4);font-weight:bold}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* NOTES */
+.note{border-left:2px solid var(--blue);padding:7px 11px;font-size:10px;color:var(--text-m);
+      line-height:1.6;background:var(--blue-bg);border-radius:0 var(--rsm) var(--rsm) 0;margin-top:8px}
+.warn{border-left:2px solid var(--amber);padding:7px 11px;font-size:10px;color:var(--amber);
+      line-height:1.6;background:var(--amber-bg);border-radius:0 var(--rsm) var(--rsm) 0;margin-top:8px}
+.danger{border-left:2px solid var(--red);padding:7px 11px;font-size:10px;color:var(--red);
+        line-height:1.6;background:var(--red-bg);border-radius:0 var(--rsm) var(--rsm) 0;margin-top:8px}
+.ok{border-left:2px solid var(--green);padding:7px 11px;font-size:10px;color:var(--green);
+    line-height:1.6;background:var(--green-bg);border-radius:0 var(--rsm) var(--rsm) 0;margin-top:8px}
+
+/* PILLS */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{padding:7px 13px;border-radius:20px;border:1px solid var(--border2);background:var(--bg4);
+      font-size:11px;cursor:pointer;font-family:'Georgia',serif;color:var(--text-m);min-height:36px;
+      display:flex;align-items:center;transition:all .15s;
+      -webkit-tap-highlight-color:rgba(201,168,76,.2);touch-action:manipulation;}
+.pill.active{background:var(--gold);color:#000;border-color:var(--gold);font-weight:bold}
+
+/* CANVAS */
+.chart-wrap{position:relative;width:100%;height:210px;margin:10px 0}
+canvas.chart{display:block;width:100%;height:210px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.leg{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-m)}
+.leg-dot{width:10px;height:6px;border-radius:2px;flex-shrink:0}
+
+/* ALLOC CALCULATOR — elemento chiave */
+.alloc-calc{background:var(--bg2);border:1px solid var(--gold-d);border-radius:var(--r);
+            padding:14px;margin-bottom:10px}
+.alloc-calc-title{font-size:12px;font-weight:bold;color:var(--gold);margin-bottom:4px}
+.alloc-calc-sub{font-size:10px;color:var(--text-m);margin-bottom:12px}
+.range-track{position:relative;height:8px;background:var(--border);border-radius:4px;margin:14px 0 6px}
+.range-fill{position:absolute;top:0;height:8px;border-radius:4px;transition:left .2s,width .2s}
+.range-label{display:flex;justify-content:space-between;font-size:9px;color:var(--text-d);margin-bottom:10px}
+.alloc-slider-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.alloc-slider-row label{font-size:11px;color:var(--text-m);min-width:110px;flex-shrink:0}
+.alloc-slider-row .val{font-size:13px;font-weight:bold;color:var(--gold);min-width:40px;text-align:right}
+
+/* STACKED BAR */
+.stack-bar{height:24px;border-radius:var(--rsm);overflow:hidden;display:flex;margin:10px 0;border:1px solid var(--border)}
+.stack-seg{height:100%;display:flex;align-items:center;justify-content:center;
+           font-size:10px;font-weight:bold;color:rgba(0,0,0,.8);transition:width .3s;min-width:0;overflow:hidden;white-space:nowrap}
+.alloc-legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.alloc-leg-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-m)}
+.alloc-leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+.alloc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.alloc-mc{background:var(--bg3);border-radius:var(--rsm);padding:8px 10px;border:1px solid var(--border);text-align:center}
+.alloc-mc-l{font-size:9px;color:var(--text-m);margin-bottom:3px}
+.alloc-mc-v{font-size:16px;font-weight:bold}
+.alloc-mc-sub{font-size:9px;color:var(--text-d);margin-top:2px}
+.alloc-limit{font-size:10px;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:6px}
+.alloc-limit.ok{background:var(--green-bg);color:var(--green);border:none;padding:3px 8px}
+.alloc-limit.warn{background:var(--amber-bg);color:var(--amber);border:none;padding:3px 8px}
+.alloc-limit.err{background:var(--red-bg);color:var(--red);border:none;padding:3px 8px}
+
+/* SWOT */
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+.swot{border-radius:var(--rsm);padding:9px}
+.swot.s{background:var(--green-bg);border:1px solid #166534}
+.swot.w{background:var(--red-bg);border:1px solid #7F1D1D}
+.swot.o{background:var(--blue-bg);border:1px solid #1E3A5F}
+.swot.t{background:var(--amber-bg);border:1px solid #78350F}
+.swot-t{font-size:10px;font-weight:bold;margin-bottom:5px}
+.swot-t.s{color:var(--green)}.swot-t.w{color:var(--red)}
+.swot-t.o{color:var(--blue)}.swot-t.t{color:var(--amber)}
+.swot-i{font-size:9px;line-height:1.45;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.05);color:var(--text-m)}
+.swot-i:last-child{border-bottom:none}
+
+.srow{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.slbl{font-size:10px;color:var(--text-m);width:130px;flex-shrink:0}
+.sbg{flex:1;height:5px;background:var(--border);border-radius:3px}
+.sfill{height:5px;border-radius:3px}
+.sval{font-size:10px;font-weight:bold;width:24px;text-align:right}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.ai{padding:8px;border-radius:var(--rsm);font-size:10px;line-height:1.45}
+.ai strong{display:block;margin-bottom:2px}
+.ai.warn{background:var(--amber-bg);color:var(--amber)}
+.ai.danger{background:var(--red-bg);color:var(--red)}
+.ai.ok{background:var(--green-bg);color:var(--green)}
+.ai.info{background:var(--blue-bg);color:var(--blue)}
+.badge{display:inline-block;font-size:9px;padding:1px 6px;border-radius:10px}
+.bg-amber{background:var(--amber-bg);color:var(--amber)}
+.shdr{background:var(--bg4);color:var(--gold);padding:7px 11px;border-radius:var(--rsm);
+      margin-bottom:8px;font-size:11px;font-weight:bold;display:flex;align-items:center;gap:6px;
+      border:1px solid var(--border2)}
+.shdr span{color:var(--text-m)}
+.footer{text-align:center;font-size:9px;color:var(--text-d);padding:12px;
+        border-top:1px solid var(--border);margin-top:4px}
+.divider{height:1px;background:var(--border);margin:12px 0}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-brand">Alleanza Assicurazioni · Stile Unico</div>
+  <div class="hdr-t" id="hdr-t">Simulatore rendimento</div>
+  <div class="hdr-s" id="hdr-s">Dati aggiornati al 29.05.2026</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SEZ 1: ALLOCAZIONE — calcolatore per linea
+═══════════════════════════════════════════════════════ -->
+<div id="sec-allocazione" class="sec active">
+
+  <div class="pills" id="alloc-pills">
+    <button class="pill active" onclick="selAlloc(1,this)">L1</button>
+    <button class="pill" onclick="selAlloc(2,this)">L2</button>
+    <button class="pill" onclick="selAlloc(3,this)">L3</button>
+    <button class="pill" onclick="selAlloc(4,this)">L4</button>
+    <button class="pill" onclick="selAlloc(5,this)">L5</button>
+    <button class="pill" onclick="selAlloc(6,this)">L6</button>
+  </div>
+
+  <!-- INFO LINEA -->
+  <div class="card" id="alloc-info-card">
+    <div class="card-title" id="alloc-linea-nome">Linea 1 — Rischio Medio-basso · Orizzonte Breve</div>
+    <div class="mr3" id="alloc-perf"></div>
+  </div>
+
+  <!-- CALCOLATORE ALLOCAZIONE -->
+  <div class="alloc-calc">
+    <div class="alloc-calc-title">🎚 Calcolatore allocazione</div>
+    <div class="alloc-calc-sub" id="alloc-range-desc">Percorso 1/4 · GS: min 30% / max 50% · Azionario max 25% del contratto</div>
+
+    <div class="alloc-slider-row">
+      <label>Premio iniziale</label>
+      <input type="range" min="20000" max="500000" step="5000" value="100000" id="al-premio" oninput="calcAlloc()" style="flex:1">
+      <span class="val" id="al-premio-v">100k €</span>
+    </div>
+    <div class="alloc-slider-row">
+      <label>% Gestione Separata</label>
+      <input type="range" id="al-gs" oninput="calcAlloc()" style="flex:1">
+      <span class="val" id="al-gs-v">—</span>
+    </div>
+
+    <!-- BARRA STACKED -->
+    <div class="alloc-legend">
+      <span class="alloc-leg-item"><span class="alloc-leg-dot" style="background:#C9A84C"></span>Gest. Separata</span>
+      <span class="alloc-leg-item"><span class="alloc-leg-dot" style="background:#60A5FA"></span>Azionario unit</span>
+      <span class="alloc-leg-item"><span class="alloc-leg-dot" style="background:#22C55E"></span>Obbligaz. unit</span>
+    </div>
+    <div class="stack-bar" id="alloc-stack">
+      <div class="stack-seg" id="seg-gs" style="background:#C9A84C"></div>
+      <div class="stack-seg" id="seg-az" style="background:#60A5FA"></div>
+      <div class="stack-seg" id="seg-ob" style="background:#22C55E"></div>
+    </div>
+
+    <!-- METRICHE -->
+    <div class="alloc-grid" id="alloc-grid"></div>
+
+    <!-- TABELLA IMPORTI -->
+    <div class="divider"></div>
+    <table class="tbl" id="alloc-tbl">
+      <thead><tr>
+        <th>Componente</th>
+        <th class="r">%</th>
+        <th class="r">Importo</th>
+        <th class="r">Verifica</th>
+      </tr></thead>
+      <tbody id="alloc-tbody"></tbody>
+    </table>
+
+    <div id="alloc-alert"></div>
+  </div>
+
+  <!-- FONDI DELLA LINEA -->
+  <div class="card">
+    <div class="card-title">Fondi in portafoglio</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Fondo</th><th class="r">Peso unit</th><th>Tipo</th></tr></thead>
+        <tbody id="alloc-funds"></tbody>
+      </table>
+    </div>
+    <div class="note" id="alloc-note"></div>
+  </div>
+
+  <div class="footer">Stile Unico · Toolkit interno · Giugno 2026 · Limiti CGA art. 8</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SEZ 2: RENDIMENTO
+═══════════════════════════════════════════════════════ -->
+<div id="sec-rendimento" class="sec">
+  <div class="card">
+    <div class="card-title">Parametri investimento</div>
+    <div class="sl"><span class="sl-l">Premio iniziale</span><input type="range" min="20000" max="500000" step="5000" value="100000" id="r-p" oninput="calcR()"><span class="sl-v" id="r-p-v">100k €</span></div>
+    <div class="sl"><span class="sl-l">Orizzonte (anni)</span><input type="range" min="3" max="20" step="1" value="10" id="r-a" oninput="calcR()"><span class="sl-v" id="r-a-v">10 anni</span></div>
+    <div class="sl"><span class="sl-l">% Gest. Separata</span><input type="range" min="10" max="50" step="5" value="30" id="r-gs" oninput="calcR()"><span class="sl-v" id="r-gs-v">30%</span></div>
+    <div class="sl"><span class="sl-l">Rend. GS lordo</span><input type="range" min="1" max="5" step="0.25" value="3" id="r-gsr" oninput="calcR()"><span class="sl-v" id="r-gsr-v">3,0%</span></div>
+    <div class="sl"><span class="sl-l">Unit ottimistico</span><input type="range" min="3" max="12" step="0.5" value="7" id="r-ot" oninput="calcR()"><span class="sl-v" id="r-ot-v">7,0%</span></div>
+    <div class="sl"><span class="sl-l">Unit base</span><input type="range" min="1" max="8" step="0.5" value="4.5" id="r-ba" oninput="calcR()"><span class="sl-v" id="r-ba-v">4,5%</span></div>
+    <div class="sl"><span class="sl-l">Unit pessimistico</span><input type="range" min="-2" max="3" step="0.5" value="1" id="r-pe" oninput="calcR()"><span class="sl-v" id="r-pe-v">1,0%</span></div>
+  </div>
+  <div class="mr4" id="r-m"></div>
+  <div class="card">
+    <div class="card-title">Evoluzione capitale</div>
+    <div class="legend">
+      <span class="leg"><span class="leg-dot" style="background:#22C55E"></span>Ottimistico</span>
+      <span class="leg"><span class="leg-dot" style="background:#60A5FA"></span>Base</span>
+      <span class="leg"><span class="leg-dot" style="background:#F59E0B"></span>Pessimistico</span>
+      <span class="leg"><span class="leg-dot" style="background:#4A5A78"></span>Versato</span>
+    </div>
+    <div class="chart-wrap"><canvas id="cR" class="chart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Confronto alternative</div>
+    <select id="r-scen" onchange="calcR()">
+      <option value="ott">Stile Unico — ottimistico</option>
+      <option value="base" selected>Stile Unico — base</option>
+      <option value="pes">Stile Unico — pessimistico</option>
+    </select>
+    <div class="sl"><span class="sl-l">BTP lordo</span><input type="range" min="2" max="6" step="0.25" value="3.5" id="r-btp" oninput="calcR()"><span class="sl-v" id="r-btp-v">3,5%</span></div>
+    <div class="sl"><span class="sl-l">Conto dep. lordo</span><input type="range" min="1" max="5" step="0.25" value="3" id="r-cd" oninput="calcR()"><span class="sl-v" id="r-cd-v">3,0%</span></div>
+    <div class="sl"><span class="sl-l">ETF world lordo</span><input type="range" min="3" max="10" step="0.5" value="6" id="r-etf" oninput="calcR()"><span class="sl-v" id="r-etf-v">6,0%</span></div>
+    <div class="legend" style="margin-top:6px">
+      <span class="leg"><span class="leg-dot" style="background:#C9A84C"></span>Stile Unico</span>
+      <span class="leg"><span class="leg-dot" style="background:#7B8DB0"></span>BTP</span>
+      <span class="leg"><span class="leg-dot" style="background:#F59E0B"></span>C/dep.</span>
+      <span class="leg"><span class="leg-dot" style="background:#22C55E"></span>ETF</span>
+    </div>
+    <div class="chart-wrap"><canvas id="cC" class="chart"></canvas></div>
+    <div class="mr4" id="c-m" style="margin-top:8px"></div>
+    <div class="warn">ETF: TER 0,20% + bollo 0,20%. BTP al 12,5%, conto dep. al 26%.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Tabella anno per anno</div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Anno</th><th class="r" style="color:#22C55E">Ott.</th><th class="r" style="color:#60A5FA">Base</th><th class="r" style="color:#F59E0B">Pess.</th></tr></thead><tbody id="r-tb"></tbody></table></div>
+  </div>
+  <div class="footer">Simulazioni indicative · Giugno 2026</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SEZ 3: COSTI
+═══════════════════════════════════════════════════════ -->
+<div id="sec-costi" class="sec">
+  <div class="card">
+    <div class="card-title">Struttura costi</div>
+    <table class="tbl">
+      <tr><td>Caricamento sul premio</td><td class="r g">0 €</td></tr>
+      <tr class="alt"><td>Switch tra fondi</td><td class="r g">Gratuiti</td></tr>
+      <tr><td>Costo negoziazione ETF</td><td class="r gold">0,065% per op.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Simulatore costo netto annuo</div>
+    <div class="sl"><span class="sl-l">Premio versato</span><input type="range" min="20000" max="600000" step="5000" value="100000" id="c-p" oninput="calcC()"><span class="sl-v" id="c-p-v">100k €</span></div>
+    <div class="sl"><span class="sl-l">% Fondi Interni</span><input type="range" min="0" max="90" step="5" value="40" id="c-fi" oninput="calcC()"><span class="sl-v" id="c-fi-v">40%</span></div>
+    <div class="sl"><span class="sl-l">% OICR</span><input type="range" min="0" max="90" step="5" value="30" id="c-oi" oninput="calcC()"><span class="sl-v" id="c-oi-v">30%</span></div>
+    <div class="sl"><span class="sl-l">% Gest. Separata</span><input type="range" min="10" max="50" step="5" value="30" id="c-gs" oninput="calcC()"><span class="sl-v" id="c-gs-v">30%</span></div>
+    <div id="c-warn" class="warn" style="display:none">Le % non sommano a 100%.</div>
+    <div class="mr4" id="c-m"></div>
+    <table class="tbl" style="margin-top:8px">
+      <thead><tr><th>Voce</th><th class="r">Base</th><th class="r">Tasso</th><th class="r">Annuo</th></tr></thead>
+      <tbody id="c-tb"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Scala commissioni OICR</div>
+    <table class="tbl">
+      <tr><th>Saldo contratto</th><th class="r">Comm.</th><th class="r">Bonus FI</th><th class="r">Netto</th></tr>
+      <tr><td>Fino a 99.999 €</td><td class="r a">2,30%</td><td class="r">—</td><td class="r a">2,30%</td></tr>
+      <tr class="alt"><td>100k – 499.999 €</td><td class="r">2,10%</td><td class="r g">−0,20%</td><td class="r b">1,90%</td></tr>
+      <tr><td>Da 500.000 €</td><td class="r g">1,90%</td><td class="r g">−0,40%</td><td class="r g">1,50%</td></tr>
+    </table>
+    <div class="note">Soglia = saldo totale contratto (premi − riscatti).</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Penale riscatto anticipato</div>
+    <div class="sl"><span class="sl-l">Valore contratto</span><input type="range" min="20000" max="500000" step="5000" value="100000" id="rv" oninput="calcRisc()"><span class="sl-v" id="rv-v">100k €</span></div>
+    <table class="tbl" style="margin-top:7px">
+      <thead><tr><th>Anno</th><th class="r">Penale</th><th class="r">Deduzione</th><th class="r">Netto</th></tr></thead>
+      <tbody id="risc-tb"></tbody>
+    </table>
+    <div class="ok">Dal 5° anno riscatto completamente gratuito.</div>
+  </div>
+  <div class="footer">CGA Stile Unico · 26 marzo 2026</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SEZ 4: RIBILANCIA
+═══════════════════════════════════════════════════════ -->
+<div id="sec-ribilancia" class="sec">
+  <div class="card">
+    <div class="card-title">Regole chiave</div>
+    <table class="tbl">
+      <tr><td class="bold">Attivazione</td><td>Solo alla firma — mai in corso di contratto.</td></tr>
+      <tr class="alt"><td class="bold">Riattivazione</td><td class="r2">Impossibile dopo interruzione.</td></tr>
+      <tr><td class="bold">Esclusività</td><td class="r2">Non compatibile con Decumulo.</td></tr>
+      <tr class="alt"><td class="bold">Switch manuali GS</td><td class="r2">Bloccati durante il periodo.</td></tr>
+      <tr><td class="bold">Costo switch</td><td class="g">Gratuiti.</td></tr>
+      <tr class="alt"><td class="bold">Interruzione</td><td>Solo se GS ≤ 50% del valore.</td></tr>
+      <tr><td class="bold">Premio min. R3/R6</td><td class="gold">≥ 50.000 €</td></tr>
+    </table>
+    <div class="danger"><strong>Attenzione:</strong> All'avvio opera in deroga ai limiti GS/OICR del percorso. La linea è a regime solo al completamento.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Simulatore</div>
+    <div class="pills" id="rib-pills">
+      <button class="pill active" onclick="selRib(1,this)">R1</button>
+      <button class="pill" onclick="selRib(2,this)">R2</button>
+      <button class="pill" onclick="selRib(3,this)">R3</button>
+      <button class="pill" onclick="selRib(4,this)">R4</button>
+      <button class="pill" onclick="selRib(5,this)">R5</button>
+      <button class="pill" onclick="selRib(6,this)">R6</button>
+    </div>
+    <div class="sl"><span class="sl-l">Premio iniziale</span><input type="range" min="20000" max="500000" step="5000" value="100000" id="rib-p" oninput="calcRib()"><span class="sl-v" id="rib-p-v">100k €</span></div>
+    <div class="mr4" id="rib-m"></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Switch</th><th class="r">%</th><th class="r">Trasferito</th><th class="r">GS res.</th><th class="r">OICR tot.</th></tr></thead><tbody id="rib-tb"></tbody></table></div>
+  </div>
+  <div class="footer">CGA Stile Unico · 26 marzo 2026</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SEZ 5: DECUMULO
+═══════════════════════════════════════════════════════ -->
+<div id="sec-decumulo" class="sec">
+  <div class="card">
+    <div class="card-title">Regole chiave</div>
+    <table class="tbl">
+      <tr><td class="bold">Durata</td><td>10 anni fissi</td></tr>
+      <tr class="alt"><td class="bold">Frequenza</td><td>Annuale, semestrale, trimestrale (dal 1/5/2026)</td></tr>
+      <tr><td class="bold">Min. annuo</td><td>1.000 €</td></tr>
+      <tr class="alt"><td class="bold">Max. annuo</td><td>5% dei premi versati</td></tr>
+      <tr><td class="bold">Fonte</td><td>GS + OICR. <span class="badge bg-amber">Fondi Interni esclusi</span></td></tr>
+      <tr class="alt"><td class="bold">Penale</td><td class="g">Non applicata.</td></tr>
+      <tr><td class="bold">Esclusività</td><td class="r2">Non compatibile con Ribilancia.</td></tr>
+    </table>
+    <div class="warn">Con copertura infortuni attiva, i premi vengono prelevati automaticamente dalla GS — rischio doppio prelievo.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Simulatore</div>
+    <div class="sl"><span class="sl-l">Premi versati</span><input type="range" min="20000" max="500000" step="5000" value="100000" id="d-p" oninput="calcD()"><span class="sl-v" id="d-p-v">100k €</span></div>
+    <select id="d-pct" onchange="calcD()">
+      <option value="1">1% dei premi versati</option>
+      <option value="3" selected>3% dei premi versati</option>
+      <option value="5">5% dei premi versati</option>
+    </select>
+    <select id="d-fr" onchange="calcD()">
+      <option value="1">Frequenza annuale</option>
+      <option value="2">Frequenza semestrale</option>
+      <option value="4">Frequenza trimestrale</option>
+    </select>
+    <div class="mr4" id="d-m"></div>
+    <table class="tbl" style="margin-top:8px">
+      <thead><tr><th>Anno</th><th class="r">Rata</th><th class="r">Cumulato</th><th class="r">% recupero</th></tr></thead>
+      <tbody id="d-tb"></tbody>
+    </table>
+  </div>
+  <div class="footer">CGA Stile Unico · 26 marzo 2026</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SEZ 6: SWOT
+═══════════════════════════════════════════════════════ -->
+<div id="sec-swot" class="sec">
+  <div class="shdr"><span>01</span> Forze e debolezze</div>
+  <div class="swot-grid">
+    <div class="swot s">
+      <div class="swot-t s">Punti di forza</div>
+      <div class="swot-i"><strong>0% caricamento</strong> — 100% investito.</div>
+      <div class="swot-i"><strong>Multi-gestore top-tier</strong> — GS, JPM, BlackRock, Algebris, Fidelity, Generali.</div>
+      <div class="swot-i"><strong>LUX IM Generali Euro Govies</strong> — governativo in tutte le linee.</div>
+      <div class="swot-i"><strong>Switch gratuiti illimitati.</strong></div>
+      <div class="swot-i"><strong>Penale 0% dal 5° anno.</strong></div>
+      <div class="swot-i"><strong>Bonus FI 0,20–0,40%</strong> da 100k.</div>
+      <div class="swot-i"><strong>L3/L6 +9% dal lancio</strong> — track record ora vendibile.</div>
+    </div>
+    <div class="swot w">
+      <div class="swot-t w">Punti di debolezza</div>
+      <div class="swot-i"><strong>2,30% base</strong> sotto 100k.</div>
+      <div class="swot-i"><strong>Doppio costo</strong> — comm. polizza + TER fondi.</div>
+      <div class="swot-i"><strong>Linee fisse</strong> — nessuna personalizzazione.</div>
+      <div class="swot-i"><strong>Anno 1 bloccato</strong> — nessun riscatto.</div>
+      <div class="swot-i"><strong>Nessuna linea ESG dedicata.</strong></div>
+      <div class="swot-i"><strong>BCE in possibile rialzo</strong> — volatilità attesa.</div>
+    </div>
+  </div>
+  <div class="swot-grid">
+    <div class="swot o">
+      <div class="swot-t o">Opportunità</div>
+      <div class="swot-i"><strong>Emergenti asiatici</strong> — forte recupero mag. 2026.</div>
+      <div class="swot-i"><strong>AI come driver strutturale</strong> — Fidelity Tech in portafoglio.</div>
+      <div class="swot-i"><strong>Liquidità ferma</strong> — clienti cercano rendimento.</div>
+      <div class="swot-i"><strong>Track record 8 mesi</strong> — concreto e vendibile.</div>
+    </div>
+    <div class="swot t">
+      <div class="swot-t t">Minacce</div>
+      <div class="swot-i"><strong>BCE in rialzo</strong> — volatilità obbligazionario.</div>
+      <div class="swot-i"><strong>Inflazione</strong> — 3,2% EU, 3,8% USA sopra target.</div>
+      <div class="swot-i"><strong>Studio Banca d'Italia</strong> — costo differenziale UL.</div>
+      <div class="swot-i"><strong>ETF low-cost</strong> — confronto impietioso.</div>
+    </div>
+  </div>
+  <div class="shdr" style="margin-top:10px"><span>02</span> Scorecard competitiva</div>
+  <div class="card"><div id="sc-grid"></div></div>
+  <div class="shdr"><span>03</span> Punti critici in vendita</div>
+  <div class="agrid">
+    <div class="ai danger"><strong>Ribilancia irrevocabile</strong>Solo alla firma. Non riattivabile.</div>
+    <div class="ai danger"><strong>Mutua esclusività</strong>Ribilancia e Decumulo non coesistono.</div>
+    <div class="ai warn"><strong>BCE in possibile rialzo</strong>Impatto su linee obbligazionarie.</div>
+    <div class="ai warn"><strong>Studio Banca d'Italia</strong>Obiezione attesa. Risposta pronta.</div>
+    <div class="ai ok"><strong>Decumulo senza penale</strong>Ottimo argomento per clienti cauti.</div>
+    <div class="ai ok"><strong>L3/L6 +9% dal lancio</strong>Track record concreto e vendibile.</div>
+    <div class="ai info"><strong>Generali Euro Govies</strong>Nuova diversificazione governativa.</div>
+    <div class="ai info"><strong>Emergenti asiatici</strong>Driver principale maggio 2026.</div>
+  </div>
+  <div class="footer">Uso esclusivo rete commerciale · Giugno 2026</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="bn active" onclick="showS('allocazione',this,'Allocazione per linea','Range GS e ripartizione investimento')" id="bn-allocazione">
+    <span class="ic">📐</span><span>Alloca</span><div class="bar"></div>
+  </button>
+  <button class="bn" onclick="showS('rendimento',this,'Simulatore rendimento','Scenari e confronto alternative')" id="bn-rendimento">
+    <span class="ic">📈</span><span>Rend.</span><div class="bar"></div>
+  </button>
+  <button class="bn" onclick="showS('costi',this,'Simulatore costi','Commissioni e penali')" id="bn-costi">
+    <span class="ic">💶</span><span>Costi</span><div class="bar"></div>
+  </button>
+  <button class="bn" onclick="showS('ribilancia',this,'Servizio Ribilancia','Condizioni e simulatore')" id="bn-ribilancia">
+    <span class="ic">🔄</span><span>Ribil.</span><div class="bar"></div>
+  </button>
+  <button class="bn" onclick="showS('decumulo',this,'Servizio Decumulo','Piano prelievi ricorrenti')" id="bn-decumulo">
+    <span class="ic">💸</span><span>Decum.</span><div class="bar"></div>
+  </button>
+  <button class="bn" onclick="showS('swot',this,'Analisi competitiva','SWOT · Benchmark · Scorecard')" id="bn-swot">
+    <span class="ic">⚡</span><span>SWOT</span><div class="bar"></div>
+  </button>
+</nav>
+
+<script>
+'use strict';
+
+/* ── NAVIGAZIONE ─────────────────────────────────────── */
+function showS(id,btn,t,s){
+  document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.bn').forEach(b=>{b.classList.remove('active');b.querySelector('.bar').style.width='0'});
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');btn.querySelector('.bar').style.width='24px';
+  document.getElementById('hdr-t').textContent=t;
+  document.getElementById('hdr-s').textContent=s;
+  window.scrollTo(0,0);
+  if(id==='rendimento') setTimeout(calcR,50);
+}
+
+/* ── UTILS ──────────────────────────────────────────── */
+const fmtk=n=>Math.round(n/1000)+'k';
+const fmte=n=>Math.round(n).toLocaleString('it-IT')+' €';
+const fmtp=n=>(+n).toFixed(1).replace('.',',')+' %';
+const fmtpn=n=>(+n).toFixed(2).replace('.',',')+' %';
+
+/* ══════════════════════════════════════════════════════
+   DATI LINEE — giugno 2026
+══════════════════════════════════════════════════════ */
+const LINES = {
+  1:{nome:'Linea 1 — Rischio Medio-basso · Breve',percorso:'1',az_unit:30,ob_unit:70,
+     mt:'+2,34%',yt:'+3,34%',la:'+4,55%',
+     gs_min:30,gs_max:50,az_max_contratto:25,
+     funds:[
+       ['LUX IM GS Global Equity Opp.','8%','Azionario · Globale'],
+       ['LUX IM World Equities','8%','Azionario · Globale'],
+       ['JPM Europe Strategic Value','4%','Azionario · Europa'],
+       ['LUX IM Global Emerging Eq.','5%','Azionario · Emergenti'],
+       ['LUX IM Flexible Global Eq.','5%','Azionario · Flessibile'],
+       ['LUX IM Sycomore Corp. Bond','15%','Obbligaz. · Corporate'],
+       ['LUX IM Muzinich Short Term','15%','Obbligaz. · Corporate'],
+       ['LUX IM Algebris Fin. Credit','16%','Obbligaz. · Credito ban.'],
+       ['GIS Euro Bonds 1-3Y','5%','Obbligaz. · Governativo'],
+       ['LUX IM Generali Euro Govies','5%','Obbligaz. · Governativo'],
+       ['BlackRock Euro Short Dur.','10%','Obbligaz. · Diversif.'],
+       ['LUX IM Euro Short Term Bond','4%','Obbligaz. · Diversif.'],
+     ]},
+  2:{nome:'Linea 2 — Rischio Medio · Breve',percorso:'2',az_unit:46,ob_unit:54,
+     mt:'+3,17%',yt:'+5,19%',la:'+6,43%',
+     gs_min:20,gs_max:50,az_max_contratto:45,
+     funds:[
+       ['LUX IM GS Global Equity Opp.','3%','Azionario · Globale'],
+       ['iShares Core MSCI World ETF','11%','Azionario · Globale ETF'],
+       ['LUX IM World Equities','5%','Azionario · Globale'],
+       ['GS Europe Core Equity','5%','Azionario · Europa'],
+       ['LUX IM Global Emerging Eq.','7%','Azionario · Emergenti'],
+       ['LUX IM Fidelity Tech Opp.','5%','Azionario · Tech/AI'],
+       ['LUX IM Flexible Global Eq.','10%','Azionario · Flessibile'],
+       ['LUX IM Sycomore Corp. Bond','15%','Obbligaz. · Corporate'],
+       ['LUX IM Muzinich Short Term','6%','Obbligaz. · Corporate'],
+       ['LUX IM Algebris Fin. Credit','15%','Obbligaz. · Credito ban.'],
+       ['LUX IM Generali Euro Govies','5%','Obbligaz. · Governativo'],
+       ['LUX IM JPM Short Emerg. Debt','8%','Obbligaz. · Debito EM'],
+       ['LUX IM Euro Short Term Bond','5%','Obbligaz. · Diversif.'],
+     ]},
+  3:{nome:'Linea 3 — Rischio Medio-alto · Breve',percorso:'3',az_unit:69,ob_unit:31,
+     mt:'+4,54%',yt:'+7,36%',la:'+9,29%',
+     gs_min:10,gs_max:50,az_max_contratto:85,
+     funds:[
+       ['LUX IM GS Global Equity Opp.','13%','Azionario · Globale'],
+       ['LUX IM World Equities','15%','Azionario · Globale'],
+       ['iShares Core MSCI World ETF','12%','Azionario · Globale ETF'],
+       ['LUX IM Global Emerging Eq.','9%','Azionario · Emergenti'],
+       ['JPM Europe Equity','4%','Azionario · Europa'],
+       ['LUX IM Fidelity Tech Opp.','5%','Azionario · Tech/AI'],
+       ['LUX IM Flexible Global Eq.','11%','Azionario · Flessibile'],
+       ['LUX IM Muzinich Short Term','10%','Obbligaz. · Corporate'],
+       ['LUX IM Algebris Fin. Credit','8%','Obbligaz. · Credito ban.'],
+       ['LUX IM Sycomore Corp. Bond','5%','Obbligaz. · Corporate'],
+       ['LUX IM Generali Euro Govies','5%','Obbligaz. · Governativo'],
+       ['LUX IM Euro Short Term Bond','3%','Obbligaz. · Diversif.'],
+     ]},
+  4:{nome:'Linea 4 — Rischio Medio-basso · Medio',percorso:'4',az_unit:30,ob_unit:70,
+     mt:'+2,33%',yt:'+3,32%',la:'+4,51%',
+     gs_min:30,gs_max:50,az_max_contratto:25,
+     funds:[
+       ['LUX IM GS Global Equity Opp.','8%','Azionario · Globale'],
+       ['LUX IM World Equities','8%','Azionario · Globale'],
+       ['JPM Europe Strategic Value','4%','Azionario · Europa'],
+       ['LUX IM Global Emerging Eq.','5%','Azionario · Emergenti'],
+       ['LUX IM Flexible Global Eq.','5%','Azionario · Flessibile'],
+       ['LUX IM Sycomore Corp. Bond','15%','Obbligaz. · Corporate'],
+       ['LUX IM Muzinich Short Term','15%','Obbligaz. · Corporate'],
+       ['LUX IM Algebris Fin. Credit','18%','Obbligaz. · Credito ban.'],
+       ['LUX IM BlackRock Corp. IG','2%','Obbligaz. · Corporate IG'],
+       ['GIS Euro Bonds 1-3Y','10%','Obbligaz. · Governativo'],
+       ['LUX IM Generali Euro Govies','5%','Obbligaz. · Governativo'],
+       ['LUX IM Euro Short Term Bond','5%','Obbligaz. · Diversif.'],
+     ]},
+  5:{nome:'Linea 5 — Rischio Medio · Medio',percorso:'5',az_unit:46,ob_unit:54,
+     mt:'+3,17%',yt:'+5,19%',la:'+6,43%',
+     gs_min:20,gs_max:50,az_max_contratto:45,
+     funds:[
+       ['LUX IM GS Global Equity Opp.','3%','Azionario · Globale'],
+       ['iShares Core MSCI World ETF','11%','Azionario · Globale ETF'],
+       ['LUX IM World Equities','5%','Azionario · Globale'],
+       ['GS Europe Core Equity','5%','Azionario · Europa'],
+       ['LUX IM Global Emerging Eq.','7%','Azionario · Emergenti'],
+       ['LUX IM Fidelity Tech Opp.','5%','Azionario · Tech/AI'],
+       ['LUX IM Flexible Global Eq.','10%','Azionario · Flessibile'],
+       ['LUX IM Sycomore Corp. Bond','15%','Obbligaz. · Corporate'],
+       ['LUX IM Muzinich Short Term','6%','Obbligaz. · Corporate'],
+       ['LUX IM Algebris Fin. Credit','15%','Obbligaz. · Credito ban.'],
+       ['LUX IM Generali Euro Govies','5%','Obbligaz. · Governativo'],
+       ['LUX IM JPM Short Emerg. Debt','8%','Obbligaz. · Debito EM'],
+       ['LUX IM Euro Short Term Bond','5%','Obbligaz. · Diversif.'],
+     ]},
+  6:{nome:'Linea 6 — Rischio Medio-alto · Medio',percorso:'6',az_unit:69,ob_unit:31,
+     mt:'+4,56%',yt:'+7,52%',la:'+9,44%',
+     gs_min:10,gs_max:50,az_max_contratto:85,
+     funds:[
+       ['LUX IM GS Global Equity Opp.','14%','Azionario · Globale'],
+       ['LUX IM World Equities','14%','Azionario · Globale'],
+       ['iShares Core MSCI World ETF','12%','Azionario · Globale ETF'],
+       ['LUX IM Global Emerging Eq.','9%','Azionario · Emergenti'],
+       ['GS Europe Core Equity','4%','Azionario · Europa'],
+       ['LUX IM Fidelity Tech Opp.','5%','Azionario · Tech/AI'],
+       ['LUX IM Flexible Global Eq.','11%','Azionario · Flessibile'],
+       ['LUX IM Muzinich Short Term','10%','Obbligaz. · Corporate'],
+       ['LUX IM Algebris Fin. Credit','8%','Obbligaz. · Credito ban.'],
+       ['LUX IM Sycomore Corp. Bond','5%','Obbligaz. · Corporate'],
+       ['LUX IM Generali Euro Govies','5%','Obbligaz. · Governativo'],
+       ['LUX IM Euro Short Term Bond','3%','Obbligaz. · Diversif.'],
+     ]},
+};
+
+/* ══════════════════════════════════════════════════════
+   CALCOLATORE ALLOCAZIONE
+══════════════════════════════════════════════════════ */
+let curLine = 1;
+
+function selAlloc(n, btn){
+  curLine = n;
+  document.querySelectorAll('#alloc-pills .pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const d = LINES[n];
+  document.getElementById('alloc-linea-nome').textContent = d.nome;
+  document.getElementById('alloc-perf').innerHTML = `
+    <div class="mc"><div class="mc-l">Maggio 2026 (mtd)</div><div class="mc-v g">${d.mt}</div></div>
+    <div class="mc"><div class="mc-l">Anno 2026 (ytd)</div><div class="mc-v g">${d.yt}</div></div>
+    <div class="mc"><div class="mc-l">Dal lancio</div><div class="mc-v g">${d.la}</div></div>`;
+
+  document.getElementById('alloc-range-desc').textContent =
+    `Percorso ${d.percorso} · GS: min ${d.gs_min}% / max ${d.gs_max}% · Azionario max ${d.az_max_contratto}% del contratto`;
+
+  // Imposta slider GS con range corretto
+  const sl = document.getElementById('al-gs');
+  const mid = Math.round((d.gs_min + d.gs_max) / 2 / 5) * 5;
+  sl.min = d.gs_min; sl.max = d.gs_max; sl.step = 5; sl.value = mid;
+
+  // Fondi
+  document.getElementById('alloc-funds').innerHTML = d.funds.map(([fn,fp,ft],i)=>
+    `<tr${i%2?' class="alt"':''}><td>${fn}</td><td class="r gold">${fp}</td><td style="color:var(--text-m);font-size:10px">${ft}</td></tr>`
+  ).join('');
+
+  document.getElementById('alloc-note').innerHTML =
+    `Percorso ${d.percorso}: azionario unit ${d.az_unit}% / obbligazionario unit ${d.ob_unit}% (pesi interni alla sola componente unit). La ripartizione sul contratto totale dipende dalla quota GS scelta.`;
+
+  calcAlloc();
+}
+
+function calcAlloc(){
+  const d = LINES[curLine];
+  const premio = +document.getElementById('al-premio').value;
+  const gsPct  = +document.getElementById('al-gs').value;
+  const unitPct = 100 - gsPct;
+
+  document.getElementById('al-premio-v').textContent = fmtk(premio)+' €';
+  document.getElementById('al-gs-v').textContent = gsPct+'%';
+
+  // Importi
+  const gsAmt   = premio * gsPct / 100;
+  const unitAmt = premio * unitPct / 100;
+  const azAmt   = unitAmt * d.az_unit / 100;
+  const obAmt   = unitAmt * d.ob_unit / 100;
+
+  // Percentuali sul contratto totale
+  const azPct_contr = unitPct * d.az_unit / 100;
+  const obPct_contr = unitPct * d.ob_unit / 100;
+
+  // Verifica limiti CGA
+  const gs_ok  = gsPct >= d.gs_min && gsPct <= d.gs_max;
+  const az_ok  = azPct_contr <= d.az_max_contratto;
+
+  // Stacked bar
+  const seg_gs = document.getElementById('seg-gs');
+  const seg_az = document.getElementById('seg-az');
+  const seg_ob = document.getElementById('seg-ob');
+  seg_gs.style.width = gsPct+'%';
+  seg_az.style.width = azPct_contr.toFixed(1)+'%';
+  seg_ob.style.width = obPct_contr.toFixed(1)+'%';
+  seg_gs.textContent = gsPct > 12 ? gsPct+'%' : '';
+  seg_az.textContent = azPct_contr > 8 ? azPct_contr.toFixed(0)+'%' : '';
+  seg_ob.textContent = obPct_contr > 8 ? obPct_contr.toFixed(0)+'%' : '';
+
+  // Grid metriche
+  document.getElementById('alloc-grid').innerHTML = `
+    <div class="alloc-mc">
+      <div class="alloc-mc-l">Gest. Separata</div>
+      <div class="alloc-mc-v" style="color:var(--gold)">${fmtk(gsAmt)}k</div>
+      <div class="alloc-mc-sub">${gsPct}% del contratto</div>
+      <span class="alloc-limit ${gs_ok?'ok':'err'}">${gs_ok?'✓ nel range':'✗ fuori range'}</span>
+    </div>
+    <div class="alloc-mc">
+      <div class="alloc-mc-l">Azionario unit</div>
+      <div class="alloc-mc-v" style="color:var(--blue)">${fmtk(azAmt)}k</div>
+      <div class="alloc-mc-sub">${azPct_contr.toFixed(1)}% del contratto</div>
+      <span class="alloc-limit ${az_ok?'ok':'err'}">${az_ok?'✓ sotto max '+d.az_max_contratto+'%':'✗ supera max '+d.az_max_contratto+'%'}</span>
+    </div>
+    <div class="alloc-mc">
+      <div class="alloc-mc-l">Obbligaz. unit</div>
+      <div class="alloc-mc-v" style="color:var(--green)">${fmtk(obAmt)}k</div>
+      <div class="alloc-mc-sub">${obPct_contr.toFixed(1)}% del contratto</div>
+      <span class="alloc-limit ok">✓</span>
+    </div>`;
+
+  // Tabella dettaglio
+  document.getElementById('alloc-tbody').innerHTML = `
+    <tr><td class="bold" style="color:var(--gold)">Gestione Separata</td>
+        <td class="r gold">${gsPct}%</td>
+        <td class="r gold">${fmte(gsAmt)}</td>
+        <td class="r"><span style="color:${gs_ok?'var(--green)':'var(--red)'}">${gs_ok?'✓ OK':'✗ Fuori range'}</span></td></tr>
+    <tr class="alt"><td>→ Azionario (unit)</td>
+        <td class="r b">${azPct_contr.toFixed(1)}%</td>
+        <td class="r b">${fmte(azAmt)}</td>
+        <td class="r"><span style="color:${az_ok?'var(--green)':'var(--red)'}">${az_ok?'✓ ≤'+d.az_max_contratto+'%':'✗ >'+d.az_max_contratto+'%'}</span></td></tr>
+    <tr><td>→ Obbligazionario (unit)</td>
+        <td class="r g">${obPct_contr.toFixed(1)}%</td>
+        <td class="r g">${fmte(obAmt)}</td>
+        <td class="r g">✓ OK</td></tr>
+    <tr class="tot"><td>TOTALE</td>
+        <td class="r">100%</td>
+        <td class="r">${fmte(premio)}</td>
+        <td class="r"><span style="color:${gs_ok&&az_ok?'var(--green)':'var(--red)'}">${gs_ok&&az_ok?'✓ Conforme':'✗ Verifica'}</span></td></tr>`;
+
+  // Alert
+  let alert = '';
+  if(!gs_ok) alert += `<div class="danger" style="margin-top:6px">GS fuori range: il percorso ${d.percorso} richiede GS tra ${d.gs_min}% e ${d.gs_max}%.</div>`;
+  if(!az_ok) alert += `<div class="danger" style="margin-top:6px">Azionario supera il limite: max ${d.az_max_contratto}% sul contratto per il percorso ${d.percorso}.</div>`;
+  if(gs_ok && az_ok) alert = `<div class="ok" style="margin-top:6px">Allocazione conforme al CGA per il percorso ${d.percorso}.</div>`;
+  document.getElementById('alloc-alert').innerHTML = alert;
+}
+
+/* ══════════════════════════════════════════════════════
+   CANVAS CHART ENGINE
+══════════════════════════════════════════════════════ */
+function drawChart(id,datasets,labels){
+  const canvas=document.getElementById(id);if(!canvas)return;
+  const dpr=window.devicePixelRatio||1,rect=canvas.getBoundingClientRect();
+  canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  const W=rect.width,H=rect.height,PAD={t:10,r:10,b:28,l:46};
+  const cW=W-PAD.l-PAD.r,cH=H-PAD.t-PAD.b;
+  let mn=Infinity,mx=-Infinity;
+  datasets.forEach(d=>d.data.forEach(v=>{if(v<mn)mn=v;if(v>mx)mx=v;}));
+  const rng=mx-mn||1;mn=mn-rng*.05;mx=mx+rng*.08;const span=mx-mn;
+  const xp=i=>PAD.l+i/(labels.length-1)*cW;
+  const yp=v=>PAD.t+cH-(v-mn)/span*cH;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=.5;
+  for(let i=0;i<=4;i++){
+    const y=PAD.t+i*(cH/4);ctx.beginPath();ctx.moveTo(PAD.l,y);ctx.lineTo(W-PAD.r,y);ctx.stroke();
+    ctx.fillStyle='#4A5A78';ctx.font='9px Georgia,serif';ctx.textAlign='right';
+    ctx.fillText(fmtk(mx-i*(span/4)),PAD.l-4,y+3);
+  }
+  ctx.fillStyle='#4A5A78';ctx.font='9px Georgia,serif';ctx.textAlign='center';
+  const step=Math.max(1,Math.floor(labels.length/6));
+  labels.forEach((l,i)=>{if(i%step===0||i===labels.length-1)ctx.fillText(l,xp(i),H-PAD.b+10)});
+  datasets.forEach(ds=>{
+    ctx.beginPath();ctx.strokeStyle=ds.color;ctx.lineWidth=ds.w||2;
+    if(ds.dash)ctx.setLineDash(ds.dash);else ctx.setLineDash([]);
+    ds.data.forEach((v,i)=>i===0?ctx.moveTo(xp(i),yp(v)):ctx.lineTo(xp(i),yp(v)));
+    ctx.stroke();ctx.setLineDash([]);
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   RENDIMENTO
+══════════════════════════════════════════════════════ */
+function calcR(){
+  const p=+document.getElementById('r-p').value,a=+document.getElementById('r-a').value;
+  const gsP=+document.getElementById('r-gs').value/100,up=1-gsP;
+  const rg=+document.getElementById('r-gsr').value/100;
+  const ro=+document.getElementById('r-ot').value/100,rb=+document.getElementById('r-ba').value/100;
+  const rpe=+document.getElementById('r-pe').value/100;
+  const btp=+document.getElementById('r-btp').value/100,cd=+document.getElementById('r-cd').value/100;
+  const etf=+document.getElementById('r-etf').value/100,scen=document.getElementById('r-scen').value;
+  document.getElementById('r-p-v').textContent=fmtk(p)+' €';
+  document.getElementById('r-a-v').textContent=a+' anni';
+  document.getElementById('r-gs-v').textContent=Math.round(gsP*100)+'%';
+  document.getElementById('r-gsr-v').textContent=fmtp(rg*100);
+  document.getElementById('r-ot-v').textContent=fmtp(ro*100);
+  document.getElementById('r-ba-v').textContent=fmtp(rb*100);
+  document.getElementById('r-pe-v').textContent=fmtp(rpe*100);
+  document.getElementById('r-btp-v').textContent=fmtp(btp*100);
+  document.getElementById('r-cd-v').textContent=fmtp(cd*100);
+  document.getElementById('r-etf-v').textContent=fmtp(etf*100);
+  const comm=p>=500000?.019:.021,bonus=p>=500000?.004:p>=100000?.002:0;
+  const gsn=Math.max(0,rg-.013);
+  const no=Math.max(-.5,ro-comm+bonus),nb=Math.max(-.5,rb-comm+bonus),np=Math.max(-.5,rpe-comm+bonus);
+  const gsV=p*gsP,uV=p*up,labs=[],sO=[],sB=[],sP=[],sC=[];
+  for(let y=0;y<=a;y++){
+    labs.push(y===0?'Oggi':'A'+y);
+    const g=gsV*Math.pow(1+gsn,y);
+    sO.push(Math.round(g+uV*Math.pow(1+no,y)));
+    sB.push(Math.round(g+uV*Math.pow(1+nb,y)));
+    sP.push(Math.round(g+uV*Math.pow(1+np,y)));
+    sC.push(p);
+  }
+  document.getElementById('r-m').innerHTML=`
+    <div class="mc"><div class="mc-l">Premio</div><div class="mc-v">${fmtk(p)}k</div></div>
+    <div class="mc"><div class="mc-l">Finale ott.</div><div class="mc-v g">${fmtk(sO[a])}k</div></div>
+    <div class="mc"><div class="mc-l">Finale base</div><div class="mc-v b">${fmtk(sB[a])}k</div></div>
+    <div class="mc"><div class="mc-l">Finale pess.</div><div class="mc-v a">${fmtk(sP[a])}k</div></div>`;
+  drawChart('cR',[
+    {data:sO,color:'#22C55E',w:2},{data:sB,color:'#60A5FA',w:2},
+    {data:sP,color:'#F59E0B',w:1.5,dash:[5,4]},{data:sC,color:'#2D3A50',w:1,dash:[3,3]},
+  ],labs);
+  const nConf=scen==='ott'?no:scen==='pes'?np:nb;
+  const sc=scen==='ott'?'#22C55E':scen==='pes'?'#F59E0B':'#C9A84C';
+  const sl=scen==='ott'?'Ott.':scen==='pes'?'Pess.':'Base';
+  const btpN=btp*.875,cdN=cd*.74,etfN=Math.max(0,etf-.004);
+  const sSU=[],sBTP=[],sCD=[],sETF=[];
+  for(let y=0;y<=a;y++){
+    const g=gsV*Math.pow(1+gsn,y);
+    sSU.push(Math.round(g+uV*Math.pow(1+nConf,y)));
+    sBTP.push(Math.round(p*Math.pow(1+btpN,y)));
+    sCD.push(Math.round(p*Math.pow(1+cdN,y)));
+    sETF.push(Math.round(p*Math.pow(1+etfN,y)));
+  }
+  drawChart('cC',[
+    {data:sSU,color:sc,w:2.5},{data:sBTP,color:'#7B8DB0',w:1.5,dash:[4,3]},
+    {data:sCD,color:'#F59E0B',w:1.5,dash:[2,3]},{data:sETF,color:'#22C55E',w:2},
+  ],labs);
+  document.getElementById('c-m').innerHTML=`
+    <div class="mc"><div class="mc-l">SU (${sl})</div><div class="mc-v" style="color:${sc}">${fmtk(sSU[a])}k</div></div>
+    <div class="mc"><div class="mc-l">BTP (netto)</div><div class="mc-v sm">${fmtk(sBTP[a])}k</div></div>
+    <div class="mc"><div class="mc-l">Conto dep.</div><div class="mc-v a">${fmtk(sCD[a])}k</div></div>
+    <div class="mc"><div class="mc-l">ETF world</div><div class="mc-v g">${fmtk(sETF[a])}k</div></div>`;
+  let rows='';
+  for(let y=1;y<=a;y++) rows+=`<tr${y%2?' class="alt"':''}><td>Anno ${y}</td><td class="r g">${fmtk(sO[y])}k</td><td class="r b">${fmtk(sB[y])}k</td><td class="r a">${fmtk(sP[y])}k</td></tr>`;
+  document.getElementById('r-tb').innerHTML=rows;
+}
+
+/* ── COSTI ─────────────────────────────────────────── */
+function calcC(){
+  const p=+document.getElementById('c-p').value;
+  const fi=+document.getElementById('c-fi').value/100,oi=+document.getElementById('c-oi').value/100;
+  const gs=+document.getElementById('c-gs').value/100;
+  document.getElementById('c-p-v').textContent=fmtk(p)+' €';
+  document.getElementById('c-fi-v').textContent=Math.round(fi*100)+'%';
+  document.getElementById('c-oi-v').textContent=Math.round(oi*100)+'%';
+  document.getElementById('c-gs-v').textContent=Math.round(gs*100)+'%';
+  const tot=Math.round((fi+oi+gs)*100);
+  const w=document.getElementById('c-warn');
+  if(tot!==100){w.style.display='block';return;}w.style.display='none';
+  const cm=p>=500000?.019:p>=100000?.021:.023,bn=p>=500000?.004:p>=100000?.002:0;
+  const cO=p*(fi+oi)*cm,bF=p*fi*bn,cG=p*gs*.013;
+  const net=cO-bF+cG,pct=net/p*100;
+  document.getElementById('c-m').innerHTML=`
+    <div class="mc"><div class="mc-l">Premio</div><div class="mc-v">${fmtk(p)}k</div></div>
+    <div class="mc"><div class="mc-l">Comm. OICR</div><div class="mc-v a">${fmte(Math.round(cO))}</div></div>
+    <div class="mc"><div class="mc-l">Bonus FI</div><div class="mc-v g">−${fmte(Math.round(bF))}</div></div>
+    <div class="mc"><div class="mc-l">Costo netto</div><div class="mc-v a">${fmtpn(pct)}</div></div>`;
+  document.getElementById('c-tb').innerHTML=`
+    <tr><td>Comm. OICR (OICR+FI)</td><td class="r">${fmte(Math.round(p*(fi+oi)))}</td><td class="r">${fmtpn(cm*100)}</td><td class="r a">${fmte(Math.round(cO))}</td></tr>
+    <tr class="alt"><td>Bonus FI</td><td class="r">${fmte(Math.round(p*fi))}</td><td class="r g">−${fmtpn(bn*100)}</td><td class="r g">−${fmte(Math.round(bF))}</td></tr>
+    <tr><td>Trattenuto GS</td><td class="r">${fmte(Math.round(p*gs))}</td><td class="r">1,30%</td><td class="r a">${fmte(Math.round(cG))}</td></tr>
+    <tr class="tot"><td>Totale netto</td><td class="r">—</td><td class="r">${fmtpn(pct)}</td><td class="r">${fmte(Math.round(net))}</td></tr>`;
+}
+function calcRisc(){
+  const v=+document.getElementById('rv').value;
+  document.getElementById('rv-v').textContent=fmtk(v)+' €';
+  const pe=[[2,.035,'−3,50%'],[3,.025,'−2,50%'],[4,.01,'−1,00%'],[5,0,'0%']];
+  document.getElementById('risc-tb').innerHTML=pe.map(([y,p,ps])=>{
+    const d=Math.round(v*p);
+    return `<tr${y%2?' class="alt"':''}><td>Anno ${y}</td><td class="r ${p?'r2':'g'}">${ps}</td><td class="r ${p?'r2':'g'}">${p?'−'+fmte(d):'—'}</td><td class="r bold">${fmte(v-d)}</td></tr>`;
+  }).join('');
+}
+
+/* ── RIBILANCIA ────────────────────────────────────── */
+const RD={
+  1:{p:[8.33,9.09,10,11.11,12.5,14.29,16.67,20],g90:true,du:'2 anni'},
+  2:{p:[5.56,5.88,6.25,6.67,7.14,7.69,8.33,9.09,10,11.11,12.5,14.29],g90:true,du:'3 anni'},
+  3:{p:[3.33,3.45,3.57,3.7,3.85,4,4.17,4.35,4.55,4.76,5,5.26,5.56,5.88,6.25,6.67,7.14,7.69,8.33,9.09],g90:true,du:'5 anni'},
+  4:{p:[7.14,7.69,8.33,9.09,10,11.11,12.5,14.29],g90:false,du:'2 anni'},
+  5:{p:[4.76,5,5.26,5.56,5.88,6.25,6.67,7.14,7.69,8.33,9.09,10],g90:false,du:'3 anni'},
+  6:{p:[2.86,2.49,3.03,3.13,3.23,3.33,3.45,3.57,3.7,3.85,4,4.17,4.35,4.55,4.76,5,5.26,5.56,5.88,6.25],g90:false,du:'5 anni'},
+};
+let curRib=1;
+function selRib(n,btn){curRib=n;document.querySelectorAll('#rib-pills .pill').forEach(b=>b.classList.remove('active'));btn.classList.add('active');calcRib();}
+function calcRib(){
+  const p=+document.getElementById('rib-p').value;
+  document.getElementById('rib-p-v').textContent=fmtk(p)+' €';
+  const d=RD[curRib];const gi=p*(d.g90?.9:.7),oi=p-gi;
+  document.getElementById('rib-m').innerHTML=`
+    <div class="mc"><div class="mc-l">GS iniziale</div><div class="mc-v a">${fmtk(gi)}k</div></div>
+    <div class="mc"><div class="mc-l">OICR iniziale</div><div class="mc-v">${fmtk(oi)}k</div></div>
+    <div class="mc"><div class="mc-l">N° switch</div><div class="mc-v gold">${d.p.length}</div></div>
+    <div class="mc"><div class="mc-l">Durata</div><div class="mc-v g">${d.du}</div></div>`;
+  let gs=gi,oc=oi,rows='';
+  d.p.forEach((pct,i)=>{const t=gs*pct/100;gs-=t;oc+=t;
+    rows+=`<tr${i%2?' class="alt"':''}><td>${i+1}°</td><td class="r">${pct.toFixed(2).replace('.',',')}%</td><td class="r b">${fmte(Math.round(t))}</td><td class="r">${fmte(Math.round(gs))}</td><td class="r g">${fmte(Math.round(oc))}</td></tr>`;});
+  document.getElementById('rib-tb').innerHTML=rows;
+}
+
+/* ── DECUMULO ───────────────────────────────────────── */
+function calcD(){
+  const p=+document.getElementById('d-p').value,pct=+document.getElementById('d-pct').value/100;
+  const fr=+document.getElementById('d-fr').value,fl=fr===1?'ann.':fr===2?'sem.':'trim.';
+  document.getElementById('d-p-v').textContent=fmtk(p)+' €';
+  const an=Math.max(1000,Math.min(p*pct,p*.05)),ra=an/fr;
+  document.getElementById('d-m').innerHTML=`
+    <div class="mc"><div class="mc-l">Importo annuo</div><div class="mc-v a">${fmte(Math.round(an))}</div></div>
+    <div class="mc"><div class="mc-l">Rata ${fl}</div><div class="mc-v">${fmte(Math.round(ra))}</div></div>
+    <div class="mc"><div class="mc-l">Totale 10 anni</div><div class="mc-v g">${fmte(Math.round(an*10))}</div></div>
+    <div class="mc"><div class="mc-l">% recupero</div><div class="mc-v b">${Math.round(an*10/p*100)}%</div></div>`;
+  let rows='',cum=0;
+  for(let y=1;y<=10;y++){cum+=an;rows+=`<tr${y%2?' class="alt"':''}><td>Anno ${y}</td><td class="r">${fmte(Math.round(ra))}/${fl}</td><td class="r g">${fmte(Math.round(cum))}</td><td class="r">${Math.round(cum/p*100)}%</td></tr>`;}
+  document.getElementById('d-tb').innerHTML=rows;
+}
+
+/* ── SCORECARD ──────────────────────────────────────── */
+const SC=[
+  ['Struttura costi',78,'#22C55E'],['Qualità gestori',90,'#22C55E'],
+  ['Semplicità collocamento',85,'#22C55E'],['Flessibilità cliente',45,'#F59E0B'],
+  ['Track record',40,'#F59E0B'],['Trasparenza costi',72,'#22C55E'],
+  ['Offerta ESG',35,'#EF4444'],['Solidità emittente',95,'#22C55E'],
+];
+document.getElementById('sc-grid').innerHTML=SC.map(([l,v,c])=>`
+  <div class="srow"><span class="slbl">${l}</span>
+  <div class="sbg"><div class="sfill" style="width:${v}%;background:${c}"></div></div>
+  <span class="sval" style="color:${c}">${v}</span></div>`).join('');
+
+/* ── INIT ───────────────────────────────────────────── */
+function initAll(){
+  selAlloc(1, document.querySelector('#alloc-pills .pill'));
+  calcC(); calcRisc(); calcRib(); calcD();
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initAll);
+} else {
+  setTimeout(initAll, 0);
+}
+window.addEventListener('resize',()=>{
+  if(document.getElementById('sec-rendimento').classList.contains('active')) calcR();
+});
+</script>
+</body>
+</html>
+
+<!-- ══════════════════════════════════════════════════════
+     PATCH: aggiunge sezione Temi nel toolkit dark
+═══════════════════════════════════════════════════════ -->
+<script>
+function initTemi(){
+  // Aggiunge voce nav
+  const bnav = document.querySelector('.bnav');
+  const nb = document.createElement('button');
+  nb.className = 'bn';
+  nb.innerHTML = '<span class="ic">🎯</span><span>Temi</span><div class="bar"></div>';
+  nb.onclick = function(){ showS('temi',this,'Filoni tematici per linea','Azioni e obbligazioni principali'); };
+  bnav.appendChild(nb);
+
+  // Dati tematici per linea
+  const TEMI = {
+    1:{
+      tema:'Stabilità & Credito bancario europeo',
+      sottotema:'Portafoglio difensivo con rendimento corporate',
+      colore:'#C9A84C',
+      az_tema:'Europa value + mercati emergenti',
+      ob_tema:'Credito finanziario subordinato + breve duration',
+      azioni:[
+        {n:'JPMorgan Chase',t:'JPM',s:'Finance',p:'~1,5%',f:'GS Eq. Opp.·World Eq.'},
+        {n:'NVIDIA',t:'NVDA',s:'Semicon. AI',p:'~1,2%',f:'GS Eq. Opp.·World Eq.'},
+        {n:'Apple',t:'AAPL',s:'Consumer tech',p:'~1,1%',f:'GS Eq. Opp.·World Eq.'},
+        {n:'Microsoft',t:'MSFT',s:'Cloud·AI',p:'~0,9%',f:'GS Eq. Opp.·World Eq.'},
+        {n:'LVMH',t:'MC.PA',s:'Luxury Europa',p:'~0,5%',f:'JPM Europe Strat. Value'},
+        {n:'Nestlé',t:'NESN',s:'Consumer difens.',p:'~0,4%',f:'JPM Europe Strat. Value'},
+        {n:'Samsung',t:'005930',s:'Tech Asia EM',p:'~0,4%',f:'LUX IM Global Emerging'},
+        {n:'Reliance Ind.',t:'RELIANCE',s:'Conglomerato India',p:'~0,3%',f:'LUX IM Global Emerging'},
+      ],
+      obbligazioni:[
+        {n:'UniCredit SpA AT1',e:'UniCredit',t:'AT1 subordinato',r:'BBB−',y:'~6,5%',f:'Algebris Fin. Credit'},
+        {n:'Intesa Sanpaolo Tier2',e:'Intesa Sanpaolo',t:'Tier 2 subordinato',r:'BBB',y:'~5,8%',f:'Algebris Fin. Credit'},
+        {n:'BNP Paribas AT1',e:'BNP Paribas',t:'AT1 subordinato',r:'BBB−',y:'~6,2%',f:'Algebris Fin. Credit'},
+        {n:'Crédit Agricole Sub',e:'Crédit Agricole',t:'Subordinato',r:'BBB',y:'~5,4%',f:'Algebris Fin. Credit'},
+        {n:'BBVA AT1',e:'BBVA',t:'AT1 subordinato',r:'BB+',y:'~6,8%',f:'Algebris Fin. Credit'},
+        {n:'Total Energies Corp',e:'Total Energies',t:'Senior IG',r:'AA−',y:'~4,1%',f:'Sycomore Corp. Bond'},
+        {n:'Volkswagen Corp',e:'Volkswagen AG',t:'Senior IG',r:'BBB',y:'~4,5%',f:'Sycomore Corp. Bond'},
+        {n:'BTP IT 2027',e:'Repubblica Italiana',t:'Governativo',r:'BBB',y:'~3,2%',f:'GIS Euro Bonds 1-3Y'},
+      ],
+    },
+    2:{
+      tema:'Bilanciato globale + Tech AI + Credito',
+      sottotema:'Crescita globale con diversificazione settoriale e tematica',
+      colore:'#60A5FA',
+      az_tema:'Globale sviluppato + Tech AI + Emergenti ESG',
+      ob_tema:'Corporate diversificato + debito emergente',
+      azioni:[
+        {n:'NVIDIA',t:'NVDA',s:'Semicon. AI ★',p:'~2,5%',f:'iShares·GS·Fidelity Tech'},
+        {n:'Apple',t:'AAPL',s:'Consumer tech',p:'~2,3%',f:'iShares·GS Eq. Opp.'},
+        {n:'Microsoft',t:'MSFT',s:'Cloud·AI ★',p:'~1,6%',f:'iShares·GS·Fidelity Tech'},
+        {n:'Amazon',t:'AMZN',s:'E-commerce·Cloud',p:'~1,3%',f:'iShares·GS Eq. Opp.'},
+        {n:'Broadcom',t:'AVGO',s:'AI infrastruttura ★',p:'~1,0%',f:'iShares·Fidelity Tech'},
+        {n:'Alphabet',t:'GOOGL',s:'AI & search',p:'~1,0%',f:'iShares·GS Eq. Opp.'},
+        {n:'Meta',t:'META',s:'AI piattaforme ★',p:'~0,7%',f:'iShares·Fidelity Tech'},
+        {n:'Samsung',t:'005930',s:'Tech Asia EM',p:'~0,5%',f:'LUX IM Global Emerging'},
+        {n:'TSMC',t:'TSM',s:'Semicon. ★',p:'~0,5%',f:'Fidelity Tech'},
+        {n:'ASML',t:'ASML',s:'Litografia EU',p:'~0,4%',f:'GS Europe Core'},
+      ],
+      obbligazioni:[
+        {n:'UniCredit AT1',e:'UniCredit',t:'AT1 subordinato',r:'BBB−',y:'~6,5%',f:'Algebris Fin. Credit'},
+        {n:'Intesa Sanpaolo T2',e:'Intesa Sanpaolo',t:'Tier 2',r:'BBB',y:'~5,8%',f:'Algebris Fin. Credit'},
+        {n:'BNP Paribas AT1',e:'BNP Paribas',t:'AT1 subordinato',r:'BBB−',y:'~6,2%',f:'Algebris Fin. Credit'},
+        {n:'Total Energies Corp',e:'Total Energies',t:'Senior IG',r:'AA−',y:'~4,1%',f:'Sycomore Corp. Bond'},
+        {n:'Enel SpA Corporate',e:'Enel SpA',t:'Senior IG',r:'BBB+',y:'~4,3%',f:'Sycomore Corp. Bond'},
+        {n:'JPM EM Bond India',e:'Stato India',t:'Debito EM hard curr.',r:'BBB−',y:'~5,1%',f:'JPM Short Emerg. Debt'},
+        {n:'JPM EM Bond Brasile',e:'Stato Brasile',t:'Debito EM hard curr.',r:'BB',y:'~5,8%',f:'JPM Short Emerg. Debt'},
+        {n:'Generali Euro Gov.',e:'Portafoglio div.',t:'Governativo EU',r:'A/BBB',y:'~3,0%',f:'Generali Euro Govies'},
+      ],
+    },
+    3:{
+      tema:'Crescita globale spinta + AI & Emergenti',
+      sottotema:'Massima esposizione azionaria con copertura obbligazionaria difensiva',
+      colore:'#22C55E',
+      az_tema:'Azionario globale dominante + tech tematico + EM',
+      ob_tema:'Credito bancario + corporate breve duration',
+      azioni:[
+        {n:'NVIDIA',t:'NVDA',s:'Semicon. AI ★★',p:'~4,0%',f:'iShares·GS·World Eq.·Fidelity'},
+        {n:'Apple',t:'AAPL',s:'Consumer tech',p:'~3,5%',f:'iShares·GS·World Eq.'},
+        {n:'Microsoft',t:'MSFT',s:'Cloud·AI ★★',p:'~2,4%',f:'iShares·GS·Fidelity Tech'},
+        {n:'Amazon',t:'AMZN',s:'E-commerce·Cloud',p:'~2,0%',f:'iShares·GS Eq. Opp.'},
+        {n:'Broadcom',t:'AVGO',s:'AI infrastruttura ★★',p:'~1,5%',f:'iShares·Fidelity Tech'},
+        {n:'Alphabet',t:'GOOGL',s:'AI & search ★',p:'~1,5%',f:'iShares·GS Eq. Opp.'},
+        {n:'Meta',t:'META',s:'AI piattaforme ★',p:'~1,1%',f:'iShares·Fidelity Tech'},
+        {n:'TSMC',t:'TSM',s:'Semicon. Taiwan ★★',p:'~0,9%',f:'Fidelity Tech·Emerging'},
+        {n:'Samsung',t:'005930',s:'Tech Asia',p:'~0,7%',f:'LUX IM Global Emerging'},
+        {n:'ASML',t:'ASML',s:'Litografia EU',p:'~0,6%',f:'iShares·World Eq.'},
+        {n:'Alibaba',t:'BABA',s:'E-comm. Cina EM',p:'~0,4%',f:'LUX IM Global Emerging'},
+        {n:'Infosys',t:'INFY',s:'IT India EM',p:'~0,3%',f:'LUX IM Global Emerging'},
+      ],
+      obbligazioni:[
+        {n:'UniCredit AT1',e:'UniCredit',t:'AT1 subordinato',r:'BBB−',y:'~6,5%',f:'Algebris Fin. Credit'},
+        {n:'BBVA AT1',e:'BBVA',t:'AT1 subordinato',r:'BB+',y:'~6,8%',f:'Algebris Fin. Credit'},
+        {n:'Barclays Sub',e:'Barclays',t:'Tier 2',r:'BBB−',y:'~5,9%',f:'Algebris Fin. Credit'},
+        {n:'Total Energies Corp',e:'Total Energies',t:'Senior IG',r:'AA−',y:'~4,1%',f:'Sycomore Corp. Bond'},
+        {n:'Muzinich Short Corp',e:'Portafoglio div.',t:'Corporate breve',r:'A/BBB',y:'~4,0%',f:'Muzinich Short Term'},
+        {n:'Generali Euro Gov.',e:'Portafoglio div.',t:'Governativo EU',r:'A/BBB',y:'~3,0%',f:'Generali Euro Govies'},
+      ],
+    },
+    4:{
+      tema:'Stabilità & Credito lungo (orizzonte medio)',
+      sottotema:'Obbligazionario più lungo per più rendimento, azionario difensivo',
+      colore:'#C9A84C',
+      az_tema:'Europa value + mercati emergenti',
+      ob_tema:'Credito bancario + IG corporate + governativi medi',
+      azioni:[
+        {n:'JPMorgan Chase',t:'JPM',s:'Finance glob.',p:'~1,5%',f:'GS Eq. Opp.·World Eq.'},
+        {n:'NVIDIA',t:'NVDA',s:'Semicon. AI',p:'~1,2%',f:'GS Eq. Opp.·World Eq.'},
+        {n:'Apple',t:'AAPL',s:'Consumer tech',p:'~1,1%',f:'GS Eq. Opp.·World Eq.'},
+        {n:'LVMH',t:'MC.PA',s:'Luxury Europa',p:'~0,6%',f:'JPM Europe Strat. Value'},
+        {n:'Siemens',t:'SIE.DE',s:'Industriali EU',p:'~0,4%',f:'JPM Europe Strat. Value'},
+        {n:'Nestlé',t:'NESN',s:'Consumer difens.',p:'~0,4%',f:'JPM Europe Strat. Value'},
+        {n:'Samsung',t:'005930',s:'Tech Asia EM',p:'~0,4%',f:'LUX IM Global Emerging'},
+        {n:'Infosys',t:'INFY',s:'IT India EM',p:'~0,3%',f:'LUX IM Global Emerging'},
+      ],
+      obbligazioni:[
+        {n:'UniCredit AT1',e:'UniCredit',t:'AT1 subordinato',r:'BBB−',y:'~6,5%',f:'Algebris Fin. Credit'},
+        {n:'Intesa Sanpaolo T2',e:'Intesa Sanpaolo',t:'Tier 2',r:'BBB',y:'~5,8%',f:'Algebris Fin. Credit'},
+        {n:'BNP Paribas AT1',e:'BNP Paribas',t:'AT1',r:'BBB−',y:'~6,2%',f:'Algebris Fin. Credit'},
+        {n:'BlackRock IG Corp EU',e:'Portafoglio div.',t:'IG full duration',r:'A−/BBB',y:'~4,2%',f:'BlackRock Corp. IG'},
+        {n:'BTP IT 2027-30',e:'Repubblica Italiana',t:'Governativo',r:'BBB',y:'~3,4%',f:'GIS Euro Bonds 1-3Y'},
+        {n:'OAT Francia 2028',e:'Stato francese',t:'Governativo',r:'AA−',y:'~3,1%',f:'Generali Euro Govies'},
+        {n:'Bund Germania 2028',e:'Stato tedesco',t:'Governativo',r:'AAA',y:'~2,7%',f:'Generali Euro Govies'},
+        {n:'Total Energies Corp',e:'Total Energies',t:'Senior IG',r:'AA−',y:'~4,1%',f:'Sycomore Corp. Bond'},
+      ],
+    },
+    5:{
+      tema:'Bilanciato globale + AI (orizzonte medio)',
+      sottotema:'Crescita globale con diversificazione e stabilità obbligazionaria',
+      colore:'#60A5FA',
+      az_tema:'Globale sviluppato + Tech AI + Emergenti ESG',
+      ob_tema:'Corporate diversificato + governativo EU',
+      azioni:[
+        {n:'NVIDIA',t:'NVDA',s:'Semicon. AI ★',p:'~2,5%',f:'iShares·GS·Fidelity Tech'},
+        {n:'Apple',t:'AAPL',s:'Consumer tech',p:'~2,3%',f:'iShares·GS Eq. Opp.'},
+        {n:'Microsoft',t:'MSFT',s:'Cloud·AI ★',p:'~1,6%',f:'iShares·GS·Fidelity Tech'},
+        {n:'Amazon',t:'AMZN',s:'E-commerce·Cloud',p:'~1,3%',f:'iShares·GS Eq. Opp.'},
+        {n:'Broadcom',t:'AVGO',s:'AI infrastruttura ★',p:'~1,0%',f:'iShares·Fidelity Tech'},
+        {n:'Alphabet',t:'GOOGL',s:'AI & search',p:'~1,0%',f:'iShares·GS Eq. Opp.'},
+        {n:'Meta',t:'META',s:'AI piattaforme ★',p:'~0,7%',f:'iShares·Fidelity Tech'},
+        {n:'TSMC',t:'TSM',s:'Semicon. ★',p:'~0,5%',f:'Fidelity Tech'},
+        {n:'Samsung',t:'005930',s:'Tech Asia EM',p:'~0,5%',f:'LUX IM Global Emerging'},
+        {n:'ASML',t:'ASML',s:'Litografia EU',p:'~0,4%',f:'GS Europe Core'},
+      ],
+      obbligazioni:[
+        {n:'UniCredit AT1',e:'UniCredit',t:'AT1 subordinato',r:'BBB−',y:'~6,5%',f:'Algebris Fin. Credit'},
+        {n:'Intesa Sanpaolo T2',e:'Intesa Sanpaolo',t:'Tier 2',r:'BBB',y:'~5,8%',f:'Algebris Fin. Credit'},
+        {n:'BNP Paribas AT1',e:'BNP Paribas',t:'AT1',r:'BBB−',y:'~6,2%',f:'Algebris Fin. Credit'},
+        {n:'Total Energies Corp',e:'Total Energies',t:'Senior IG',r:'AA−',y:'~4,1%',f:'Sycomore Corp. Bond'},
+        {n:'Enel SpA Corporate',e:'Enel SpA',t:'Senior IG',r:'BBB+',y:'~4,3%',f:'Sycomore Corp. Bond'},
+        {n:'JPM EM Bond India',e:'Stato India',t:'Debito EM hard curr.',r:'BBB−',y:'~5,1%',f:'JPM Short Emerg. Debt'},
+        {n:'JPM EM Bond Messico',e:'Stato Messico',t:'Debito EM hard curr.',r:'BBB−',y:'~5,5%',f:'JPM Short Emerg. Debt'},
+        {n:'Generali Euro Gov.',e:'Portafoglio div.',t:'Governativo EU',r:'A/BBB',y:'~3,0%',f:'Generali Euro Govies'},
+      ],
+    },
+    6:{
+      tema:'Crescita globale spinta (orizzonte medio)',
+      sottotema:'Massima esposizione azionaria con orizzonte più lungo',
+      colore:'#22C55E',
+      az_tema:'Azionario globale dominante + tech AI + EM',
+      ob_tema:'Credito bancario + corporate + governo EU',
+      azioni:[
+        {n:'NVIDIA',t:'NVDA',s:'Semicon. AI ★★',p:'~4,2%',f:'iShares·GS·World Eq.·Fidelity'},
+        {n:'Apple',t:'AAPL',s:'Consumer tech',p:'~3,5%',f:'iShares·GS·World Eq.'},
+        {n:'Microsoft',t:'MSFT',s:'Cloud·AI ★★',p:'~2,5%',f:'iShares·GS·Fidelity Tech'},
+        {n:'Amazon',t:'AMZN',s:'E-commerce·Cloud',p:'~2,0%',f:'iShares·GS Eq. Opp.'},
+        {n:'Broadcom',t:'AVGO',s:'AI infrastruttura ★★',p:'~1,6%',f:'iShares·Fidelity Tech'},
+        {n:'Alphabet',t:'GOOGL',s:'AI & search ★',p:'~1,5%',f:'iShares·GS Eq. Opp.'},
+        {n:'Meta',t:'META',s:'AI piattaforme ★',p:'~1,1%',f:'iShares·Fidelity Tech'},
+        {n:'TSMC',t:'TSM',s:'Semicon. Taiwan ★★',p:'~0,9%',f:'Fidelity Tech·Emerging'},
+        {n:'Samsung',t:'005930',s:'Tech Asia',p:'~0,7%',f:'LUX IM Global Emerging'},
+        {n:'Alibaba',t:'BABA',s:'E-comm. Cina',p:'~0,4%',f:'LUX IM Global Emerging'},
+        {n:'ASML',t:'ASML',s:'Litografia EU',p:'~0,6%',f:'iShares·World Eq.'},
+        {n:'HDFC Bank',t:'HDB',s:'Banking India EM',p:'~0,3%',f:'LUX IM Global Emerging'},
+      ],
+      obbligazioni:[
+        {n:'UniCredit AT1',e:'UniCredit',t:'AT1 subordinato',r:'BBB−',y:'~6,5%',f:'Algebris Fin. Credit'},
+        {n:'BBVA AT1',e:'BBVA',t:'AT1 subordinato',r:'BB+',y:'~6,8%',f:'Algebris Fin. Credit'},
+        {n:'ING Groep Sub',e:'ING Groep',t:'Tier 2',r:'BBB',y:'~5,6%',f:'Algebris Fin. Credit'},
+        {n:'Barclays AT1',e:'Barclays',t:'AT1 subordinato',r:'BB+',y:'~7,0%',f:'Algebris Fin. Credit'},
+        {n:'Total Energies Corp',e:'Total Energies',t:'Senior IG',r:'AA−',y:'~4,1%',f:'Sycomore Corp. Bond'},
+        {n:'Muzinich Short Corp',e:'Portafoglio div.',t:'Corporate breve',r:'A/BBB',y:'~4,0%',f:'Muzinich Short Term'},
+        {n:'Generali Euro Gov.',e:'Portafoglio div.',t:'Governativo EU',r:'A/BBB',y:'~3,0%',f:'Generali Euro Govies'},
+      ],
+    },
+  };
+
+  // Crea sezione HTML
+  const sec = document.createElement('div');
+  sec.id = 'sec-temi';
+  sec.className = 'sec';
+  sec.innerHTML = `
+    <div class="pills" id="temi-pills">
+      <button class="pill active" onclick="selTema(1,this)">L1</button>
+      <button class="pill" onclick="selTema(2,this)">L2</button>
+      <button class="pill" onclick="selTema(3,this)">L3</button>
+      <button class="pill" onclick="selTema(4,this)">L4</button>
+      <button class="pill" onclick="selTema(5,this)">L5</button>
+      <button class="pill" onclick="selTema(6,this)">L6</button>
+    </div>
+
+    <div id="tema-header" class="alloc-calc" style="margin-bottom:10px"></div>
+
+    <div class="card">
+      <div class="card-title">🔵 Principali titoli azionari</div>
+      <div style="font-size:10px;color:var(--text-m);margin-bottom:8px" id="az-desc"></div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>Titolo</th><th>Ticker</th>
+            <th>Settore</th><th class="r">% stim.</th><th>Fondo</th>
+          </tr></thead>
+          <tbody id="az-tbody"></tbody>
+        </table>
+      </div>
+      <div class="warn" style="margin-top:8px">Stime basate su composizione pubblica iShares MSCI World (BlackRock/Yahoo Finance lug.2026) e su dichiarazioni strategiche dei gestori attivi. I portafogli LUX IM attivi non sono pubblicati. ★ = driver performance mag.2026.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🟢 Principali titoli obbligazionari</div>
+      <div style="font-size:10px;color:var(--text-m);margin-bottom:8px" id="ob-desc"></div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>Titolo / Emissione</th><th>Emittente</th>
+            <th>Tipo</th><th>Rating</th><th class="r">Yield stim.</th><th>Fondo</th>
+          </tr></thead>
+          <tbody id="ob-tbody"></tbody>
+        </table>
+      </div>
+      <div class="warn" style="margin-top:8px">Yield stimati indicativi. Algebris: emittenti tipici da documentazione pubblica e forum Morningstar. Sycomore/Muzinich: portafoglio corporate IG/short duration Europa. Generali Euro Govies: portafoglio diversificato BTP/OAT/Bund. I portafogli effettivi variano nel tempo.</div>
+    </div>
+    <div style="text-align:center;font-size:9px;color:var(--text-d);padding:12px;border-top:1px solid var(--border);margin-top:4px">
+      Toolkit interno · Dati azionari: iShares/Yahoo Finance · Dati obbligazionari: Algebris/Morningstar · Luglio 2026
+    </div>
+  `;
+  document.body.insertBefore(sec, document.querySelector('.bnav'));
+
+  window.selTema = function(n, btn){
+    document.querySelectorAll('#temi-pills .pill').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const d = TEMI[n];
+
+    // Header tematico
+    document.getElementById('tema-header').innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div style="width:4px;height:36px;background:${d.colore};border-radius:2px;flex-shrink:0"></div>
+        <div>
+          <div style="font-size:13px;font-weight:bold;color:${d.colore}">${d.tema}</div>
+          <div style="font-size:10px;color:var(--text-m);margin-top:2px">${d.sottotema}</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="background:var(--bg4);border-radius:var(--rsm);padding:8px 10px;border:1px solid var(--border)">
+          <div style="font-size:9px;color:var(--text-m);margin-bottom:3px">Filone azionario</div>
+          <div style="font-size:11px;color:#60A5FA;font-weight:bold">${d.az_tema}</div>
+        </div>
+        <div style="background:var(--bg4);border-radius:var(--rsm);padding:8px 10px;border:1px solid var(--border)">
+          <div style="font-size:9px;color:var(--text-m);margin-bottom:3px">Filone obbligazionario</div>
+          <div style="font-size:11px;color:#22C55E;font-weight:bold">${d.ob_tema}</div>
+        </div>
+      </div>`;
+
+    // Desc
+    document.getElementById('az-desc').textContent =
+      `Esposizione stimata sul totale contratto (GS inclusa). Pesi calcolati in base ai fondi e ai pesi di linea. ★ = principali driver performance maggio 2026.`;
+    document.getElementById('ob-desc').textContent =
+      `Principali emittenti/emissioni nei fondi obbligazionari della linea. Yield indicativi di mercato al luglio 2026.`;
+
+    // Tabella azioni
+    document.getElementById('az-tbody').innerHTML = d.azioni.map(({n,t,s,p,f},i)=>`
+      <tr${i%2?' class="alt"':''}>
+        <td style="font-weight:500">${n}</td>
+        <td style="color:var(--text-m);font-size:10px">${t}</td>
+        <td style="font-size:10px;color:var(--text-m)">${s}</td>
+        <td class="r" style="color:#60A5FA;font-weight:bold">${p}</td>
+        <td style="font-size:10px;color:var(--text-d)">${f}</td>
+      </tr>`).join('');
+
+    // Tabella obbligazioni
+    document.getElementById('ob-tbody').innerHTML = d.obbligazioni.map(({n,e,t,r,y,f},i)=>{
+      const rc = r.includes('AA')||r.includes('A+')||r.startsWith('A')?'#22C55E':r.includes('BBB')?'#60A5FA':'#F59E0B';
+      return `<tr${i%2?' class="alt"':''}> 
+        <td style="font-weight:500;font-size:11px">${n}</td>
+        <td style="font-size:10px;color:var(--text-m)">${e}</td>
+        <td style="font-size:10px;color:var(--text-m)">${t}</td>
+        <td style="font-weight:bold;color:${rc};font-size:11px">${r}</td>
+        <td class="r" style="color:#22C55E;font-weight:bold">${y}</td>
+        <td style="font-size:10px;color:var(--text-d)">${f}</td>
+      </tr>`;}).join('');
+  };
+
+  window.selTema(1, document.querySelector('#temi-pills .pill'));
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initTemi);
+} else {
+  setTimeout(initTemi, 50);
+}
+</script>
